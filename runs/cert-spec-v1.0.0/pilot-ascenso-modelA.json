@@ -1,0 +1,327 @@
+{
+  "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "mode": "microauditor_pilot_ascenso",
+  "corpus_commit_sha": "9ee8759",
+  "findings": [
+    {
+      "temp_id": "ASC-F01",
+      "unit_id": "ASC-T05",
+      "stratum": "efsm",
+      "severity": "P1_HIGH",
+      "evidence_class": "NORMATIVE",
+      "conflict_type": "NORMATIVE_OMISSION",
+      "decision_class": "NOT_APPLICABLE",
+      "canonical_locations": [
+        "canonical/fsm.yaml#ASC-T05",
+        "docs/normativa/rule-catalog.yaml#REG-RPA-ART-063",
+        "docs/normativa/institutional-decisions.yaml#DEC-11"
+      ],
+      "defect_description": "La transición ASC-T05 (VENCER_PLAZO, EN_EVALUACION -> EXPIRADA) declara expiry_rule PLAZO_RPA_ART_63, pero REG-RPA-ART-063 no figura en el inventario de reglas de ascenso (ascenso-units.json, estrato norm). Ademas, DEC-11 (CLASS_3_FLOW_BLOCKING, PENDING_UNEG, blocking_gate_active: true) cita a ART-063 como regla en conflicto para cierres excepcionales y vencimiento sin subsanacion de mejoras, y permanece sin ratificar por UNEG. El FSM referencia una regla que el catálogo de ascenso no inventaria ni la decision asociada ratifica.",
+      "evidence_quote": "canonical/fsm.yaml ASC-T05: expiry_rule: PLAZO_RPA_ART_63. docs/normativa/rule-catalog.yaml REG-RPA-ART-063: \"Si uno o más miembros del jurado, al revisar el trabajo previo a la defensa, deciden devolverlo para mejoras, el aspirante tendra un plazo de treinta (30) días continuos para incorporar las observaciones...\" docs/normativa/institutional-decisions.yaml DEC-11: conflicting_rules incluye \"REG-RPA-ART-063\"; ratification_status: PENDING_UNEG; blocking_gate_active: true.",
+      "remediation_hypothesis": "Agregar REG-RPA-ART-063 al inventario norm de ascenso y ratificar DEC-11, o corregir el expiry_rule de ASC-T05 si ART-063 no rige el vencimiento de la evaluacion."
+    },
+    {
+      "temp_id": "ASC-F02",
+      "unit_id": "ASC-T01",
+      "stratum": "efsm",
+      "severity": "P2_MEDIUM",
+      "evidence_class": "CONTRACTUAL",
+      "conflict_type": "CONTRACTUAL_GAP",
+      "decision_class": "NOT_APPLICABLE",
+      "canonical_locations": [
+        "canonical/fsm.yaml#ASC-T01",
+        "canonical/openapi.yaml#/api/v1/ascensos/{tramiteId}/consignacion",
+        "canonical/openapi.yaml#/api/v1/ascensos/{tramiteId}/desistimiento",
+        "canonical/openapi.yaml#/api/v1/ascensos/{tramiteId}/recaudos",
+        "canonical/openapi.yaml#/api/v1/ascensos/{tramiteId}/trabajos"
+      ],
+      "defect_description": "El FSM ASC-T01 (CONSIGNAR, BORRADOR -> EN_EVALUACION) y ASC-T06 (CANCELAR_TRAMITE) requieren el permiso ascenso:consignar_trabajo, pero OpenAPI declara x-required-permission ascenso:iniciar_solicitud para /consignacion, /desistimiento, /recaudos y /trabajos. El permiso requerido por la maquina de estados no coincide con el contrato de API para las mismas acciones de consignacion/desistimiento.",
+      "evidence_quote": "canonical/fsm.yaml ASC-T01: required_permissions: [ascenso:consignar_trabajo]; ASC-T06: required_permissions: [ascenso:consignar_trabajo]. canonical/openapi.yaml /consignacion (linea 2154) x-required-permission: ascenso:iniciar_solicitud; /desistimiento (linea 2295): ascenso:iniciar_solicitud; /recaudos (linea 2517): ascenso:iniciar_solicitud; /trabajos (linea 2679): ascenso:consignar_trabajo.",
+      "remediation_hypothesis": "Alinear x-required-permission de /consignacion y /desistimiento a ascenso:consignar_trabajo, o agregar ascenso:iniciar_solicitud a los required_permissions del FSM ASC-T01/ASC-T06."
+    },
+    {
+      "temp_id": "ASC-F03",
+      "unit_id": "REG-RPA-ART-018",
+      "stratum": "norm",
+      "severity": "P1_HIGH",
+      "evidence_class": "NORMATIVE",
+      "conflict_type": "NORMATIVE_ANTINOMY",
+      "decision_class": "CLASS_3_FLOW_BLOCKING",
+      "canonical_locations": [
+        "docs/normativa/rule-catalog.yaml#REG-RPA-ART-018",
+        "docs/normativa/institutional-decisions.yaml#DEC-10"
+      ],
+      "defect_description": "DEC-10 (CLASS_3_FLOW_BLOCKING, PENDING_UNEG, blocking_gate_active: true) detecta antinomia: RPA Art. 18.c atribuye a la Comision Clasificadora la opinion sobre trabajos de merito para ingreso o ascenso al escalafon, mientras RPA Art. 71 permite elevacion directa VRA -> CU. REG-RPA-ART-018 esta en el inventario norm y su contenido (emision de recomendacion de la Comision Clasificadora ante el CU por el VRA) entra en conflicto sin ratificar con la elevacion directa modelada en el FSM y en HU-ASC-19.",
+      "evidence_quote": "docs/normativa/rule-catalog.yaml REG-RPA-ART-018: \"c) Conocer la opinion del Jurado responsable de los trabajos de merito requeridos para el ingreso o ascenso al escalafon y emitir la recomendacion correspondiente, la cual sera presentada ante el Consejo Universitario por el Vice-Rector Academico.\" docs/normativa/institutional-decisions.yaml DEC-10: conflicting_rules [REG-RPA-ART-018, REG-RPA-ART-071]; ratification_status: PENDING_UNEG; blocking_gate_active: true.",
+      "remediation_hypothesis": "Ratificar DEC-10 para definir si el ascenso ordinario requiere opinion de la Comision Clasificadora (Art. 18.c) o permite elevacion directa VRA->CU (Art. 71), y alinear el FSM/historias en consecuencia."
+    },
+    {
+      "temp_id": "ASC-F04",
+      "unit_id": "REG-RPA-ART-033",
+      "stratum": "norm",
+      "severity": "P1_HIGH",
+      "evidence_class": "NORMATIVE",
+      "conflict_type": "NORMATIVE_ANTINOMY",
+      "decision_class": "CLASS_3_FLOW_BLOCKING",
+      "canonical_locations": [
+        "docs/normativa/rule-catalog.yaml#REG-RPA-ART-033",
+        "docs/normativa/institutional-decisions.yaml#DEC-02"
+      ],
+      "defect_description": "DEC-02 (CLASS_3_FLOW_BLOCKING, PENDING_UNEG, blocking_gate_active: true) detecta antinomia de umbral de unidades credito de postgrado: RPA Art. 33.a exige 10 UC para ubicacion como Instructor, mientras RCO Art. 4.1 e ICO Norma 4 exigen 20 UC mas Metodologia. REG-RPA-ART-033 esta en el inventario norm y su literal a) (10 UC para Instructor) esta implicado en el conflicto sin ratificar.",
+      "evidence_quote": "docs/normativa/rule-catalog.yaml REG-RPA-ART-033: \"a) Como Instructor, si tiene una antiguedad academica en la UNEG no menor a dos (2) años... y haber cursado durante los anos de contratacion al menos diez (10) unidades credito de un programa de Maestria o Especializacion...\" docs/normativa/institutional-decisions.yaml DEC-02: conflicting_rules [REG-RPA-ART-033, REG-RPA-ART-040, REG-RCO-ART-004, REG-ICO-NOR-004]; ratification_status: PENDING_UNEG; blocking_gate_active: true.",
+      "remediation_hypothesis": "Ratificar DEC-02 para unificar el umbral de UC de postgrado y su aplicabilidad a la ubicacion/escalafon antes de automatizar la elegibilidad."
+    },
+    {
+      "temp_id": "ASC-F05",
+      "unit_id": "REG-RPA-ART-041",
+      "stratum": "norm",
+      "severity": "P1_HIGH",
+      "evidence_class": "NORMATIVE",
+      "conflict_type": "NORMATIVE_OMISSION",
+      "decision_class": "CLASS_3_FLOW_BLOCKING",
+      "canonical_locations": [
+        "docs/normativa/rule-catalog.yaml#REG-RPA-ART-041",
+        "docs/normativa/institutional-decisions.yaml#DEC-11"
+      ],
+      "defect_description": "DEC-11 (CLASS_3_FLOW_BLOCKING, PENDING_UNEG, blocking_gate_active: true) cubre cierres excepcionales, desistimiento y vencimiento sin subsanacion de mejoras conforme a RPA Arts. 63, 70 y 201, y cita a REG-RPA-ART-041 como regla en conflicto. La regla no esta ratificada y el FSM/modelo no resuelve el tratamiento de cierres excepcionales ni de la subsanacion de mejoras en ascenso.",
+      "evidence_quote": "docs/normativa/rule-catalog.yaml REG-RPA-ART-041: \"La evaluacion del trabajo de merito estara a cargo de un Jurado integrado por el Tutor y dos (2) Profesores Ordinarios...\" docs/normativa/institutional-decisions.yaml DEC-11: conflicting_rules [REG-RPA-ART-041, REG-RPA-ART-063, REG-RPA-ART-070, REG-RPA-ART-201, REG-RCO-ART-026]; ratification_status: PENDING_UNEG; blocking_gate_active: true; conflict_type: NORMATIVE_SILENCE.",
+      "remediation_hypothesis": "Ratificar DEC-11 y definir el procedimiento de cierres excepcionales y subsanacion de mejoras en el flujo de ascenso."
+    },
+    {
+      "temp_id": "ASC-F06",
+      "unit_id": "REG-RPA-ART-042",
+      "stratum": "norm",
+      "severity": "P1_HIGH",
+      "evidence_class": "NORMATIVE",
+      "conflict_type": "NORMATIVE_ANTINOMY",
+      "decision_class": "CLASS_3_FLOW_BLOCKING",
+      "canonical_locations": [
+        "docs/normativa/rule-catalog.yaml#REG-RPA-ART-042",
+        "docs/normativa/institutional-decisions.yaml#DEC-08"
+      ],
+      "defect_description": "DEC-08 (CLASS_3_FLOW_BLOCKING, PENDING_UNEG, blocking_gate_active: true) detecta antinomia sobre la fecha de vigencia efectiva del ingreso al escalafon: RCO Art. 25 PU fija la aprobacion de la defensa, mientras ICO Norma 25 Nota y RPA Art. 42 PU exigen el cumplimiento de todos los requisitos. REG-RPA-ART-042 esta en el inventario norm y su paragrafo unico (fecha de ingreso al cumplir todos los requisitos) esta implicado en el conflicto sin ratificar.",
+      "evidence_quote": "docs/normativa/rule-catalog.yaml REG-RPA-ART-042: \"Una vez aprobado el Concurso de Oposicion, el Consejo Universitario procedera a la sancion del mismo. Paragrafo Unico: Se considerara como fecha de ingreso al escalafon, el dia en que el aspirante cumpla con todos los requisitos exigidos para aprobar el Concurso.\" docs/normativa/institutional-decisions.yaml DEC-08: conflicting_rules [REG-RPA-ART-042, REG-RCO-ART-025, REG-ICO-NOR-025]; ratification_status: PENDING_UNEG; blocking_gate_active: true.",
+      "remediation_hypothesis": "Ratificar DEC-08 para fijar la fecha de vigencia efectiva del ingreso/escalafon antes de persistir historial_categoria."
+    },
+    {
+      "temp_id": "ASC-F07",
+      "unit_id": "REG-RPA-ART-044",
+      "stratum": "norm",
+      "severity": "P1_HIGH",
+      "evidence_class": "NORMATIVE",
+      "conflict_type": "NORMATIVE_ANTINOMY",
+      "decision_class": "CLASS_3_FLOW_BLOCKING",
+      "canonical_locations": [
+        "docs/normativa/rule-catalog.yaml#REG-RPA-ART-044",
+        "docs/normativa/institutional-decisions.yaml#DEC-01"
+      ],
+      "defect_description": "DEC-01 (CLASS_3_FLOW_BLOCKING, PENDING_UNEG, blocking_gate_active: true) detecta antinomia de calificacion disciplinaria por reprobacion/rechazo en Concurso de Oposicion: RPA Arts. 43, 170.9 y 172.b tipifican falta grave, mientras RPA Arts. 44, 169.11 y 172.a e ICO Norma 24 tipifican falta muy grave. REG-RPA-ART-044 esta en el inventario norm y figura entre las reglas en conflicto de DEC-01, sin ratificar.",
+      "evidence_quote": "docs/normativa/institutional-decisions.yaml DEC-01: conflicting_rules [REG-RPA-ART-043, REG-RPA-ART-044, REG-RPA-ART-169, REG-RPA-ART-170, REG-RPA-ART-172, REG-RCO-ART-024, REG-ICO-NOR-024]; ratification_status: PENDING_UNEG; blocking_gate_active: true; conflict_type: NORMATIVE_ANTINOMY.",
+      "remediation_hypothesis": "Ratificar DEC-01 para unificar si el rechazo de trabajo de ascenso/concurso es falta grave o muy grave, afectando ART-044, ART-169 y ART-170."
+    },
+    {
+      "temp_id": "ASC-F08",
+      "unit_id": "REG-RPA-ART-068",
+      "stratum": "norm",
+      "severity": "P1_HIGH",
+      "evidence_class": "NORMATIVE",
+      "conflict_type": "NORMATIVE_ANTINOMY",
+      "decision_class": "CLASS_3_FLOW_BLOCKING",
+      "canonical_locations": [
+        "docs/normativa/rule-catalog.yaml#REG-RPA-ART-068",
+        "docs/normativa/rule-catalog.yaml#REG-RPA-ART-069",
+        "docs/normativa/institutional-decisions.yaml#DEC-09"
+      ],
+      "defect_description": "DEC-09 (CLASS_3_FLOW_BLOCKING, PENDING_UNEG, blocking_gate_active: true) detecta antinomia sobre el numero de rechazos del trabajo de ascenso para configurar falta grave: RPA Art. 69 exige dos rechazos (tras Art. 68), mientras RPA Art. 170.9 omite la expresion \"en dos oportunidades\". REG-RPA-ART-068 y REG-RPA-ART-069 estan en el inventario norm y figuran entre las reglas en conflicto de DEC-09, sin ratificar.",
+      "evidence_quote": "docs/normativa/rule-catalog.yaml REG-RPA-ART-068: \"El aspirante contara con un periodo no mayor a seis (6) meses para consignar un nuevo trabajo... Paragrafo Unico: el Consejo Academico... podra ratificar o designar un nuevo jurado.\" REG-RPA-ART-069: \"Si el trabajo de ascenso resultare rechazado en dos (2) oportunidades, el autor incurriria en Falta Grave...\" docs/normativa/institutional-decisions.yaml DEC-09: conflicting_rules [REG-RPA-ART-068, REG-RPA-ART-069, REG-RPA-ART-170]; ratification_status: PENDING_UNEG; blocking_gate_active: true.",
+      "remediation_hypothesis": "Ratificar DEC-09 para confirmar si falta grave requiere dos rechazos (Art. 69) o un solo rechazo (Art. 170.9)."
+    },
+    {
+      "temp_id": "ASC-F09",
+      "unit_id": "REG-RPA-ART-069",
+      "stratum": "norm",
+      "severity": "P1_HIGH",
+      "evidence_class": "NORMATIVE",
+      "conflict_type": "NORMATIVE_ANTINOMY",
+      "decision_class": "CLASS_3_FLOW_BLOCKING",
+      "canonical_locations": [
+        "docs/normativa/rule-catalog.yaml#REG-RPA-ART-069",
+        "docs/normativa/institutional-decisions.yaml#DEC-09"
+      ],
+      "defect_description": "DEC-09 (CLASS_3_FLOW_BLOCKING, PENDING_UNEG, blocking_gate_active: true) detecta antinomia: RPA Art. 69 exige dos rechazos del trabajo de ascenso para falta grave, mientras RPA Art. 170.9 omite \"en dos oportunidades\". REG-RPA-ART-069 esta en el inventario norm y figura en conflicting_rules de DEC-09 sin ratificar.",
+      "evidence_quote": "docs/normativa/rule-catalog.yaml REG-RPA-ART-069: \"Si el trabajo de ascenso resultare rechazado en dos (2) oportunidades, el autor incurriria en Falta Grave, tipificada en el Capitulo XIII del presente Reglamento.\" docs/normativa/institutional-decisions.yaml DEC-09: conflicting_rules [REG-RPA-ART-068, REG-RPA-ART-069, REG-RPA-ART-170]; ratification_status: PENDING_UNEG; blocking_gate_active: true.",
+      "remediation_hypothesis": "Ratificar DEC-09 para confirmar si falta grave requiere dos rechazos (Art. 69) o un solo rechazo (Art. 170.9)."
+    },
+    {
+      "temp_id": "ASC-F10",
+      "unit_id": "REG-RPA-ART-169",
+      "stratum": "norm",
+      "severity": "P1_HIGH",
+      "evidence_class": "NORMATIVE",
+      "conflict_type": "NORMATIVE_ANTINOMY",
+      "decision_class": "CLASS_3_FLOW_BLOCKING",
+      "canonical_locations": [
+        "docs/normativa/rule-catalog.yaml#REG-RPA-ART-169",
+        "docs/normativa/institutional-decisions.yaml#DEC-01",
+        "docs/normativa/institutional-decisions.yaml#DEC-19"
+      ],
+      "defect_description": "REG-RPA-ART-169 (faltas muy graves) figura en conflicting_rules de DEC-01 (antinomia falta grave vs muy grave por rechazo en concurso) y de DEC-19 (conflicto de jerarquia legal con fuentes externas). Ambas decisiones son CLASS_3_FLOW_BLOCKING, PENDING_UNEG, blocking_gate_active: true, sin ratificar. La regla esta en el inventario norm y su punto 11 (reprobacion del concurso de oposicion para ingresar al escalafon como falta muy grave) choca con ART-170.9 (falta grave).",
+      "evidence_quote": "docs/normativa/rule-catalog.yaml REG-RPA-ART-169: punto 11 \"Por reprobacion del concurso de oposicion para ingresar al escalafon universitario.\" docs/normativa/institutional-decisions.yaml DEC-01 conflicting_rules incluye REG-RPA-ART-169; DEC-19 conflicting_rules incluye REG-RPA-ART-169; ambas con ratification_status: PENDING_UNEG y blocking_gate_active: true.",
+      "remediation_hypothesis": "Ratificar DEC-01 y DEC-19 para unificar la calificacion disciplinaria del rechazo de trabajo de ascenso y resolver la jerarquia de fuentes externas."
+    },
+    {
+      "temp_id": "ASC-F11",
+      "unit_id": "REG-RPA-ART-170",
+      "stratum": "norm",
+      "severity": "P1_HIGH",
+      "evidence_class": "NORMATIVE",
+      "conflict_type": "NORMATIVE_ANTINOMY",
+      "decision_class": "CLASS_3_FLOW_BLOCKING",
+      "canonical_locations": [
+        "docs/normativa/rule-catalog.yaml#REG-RPA-ART-170",
+        "docs/normativa/institutional-decisions.yaml#DEC-01",
+        "docs/normativa/institutional-decisions.yaml#DEC-03",
+        "docs/normativa/institutional-decisions.yaml#DEC-09"
+      ],
+      "defect_description": "REG-RPA-ART-170 (faltas graves) figura en conflicting_rules de DEC-01, DEC-03 y DEC-09, todas CLASS_3_FLOW_BLOCKING, PENDING_UNEG, blocking_gate_active: true. Punto 1 (permanencia en categoria mas del doble del tiempo), punto 2 (indice academico inferior a 7,5) y punto 9 (rechazado trabajo de ascenso) entran en antinomia sin ratificar con ART-169, ART-86, ART-172 y ART-177.",
+      "evidence_quote": "docs/normativa/rule-catalog.yaml REG-RPA-ART-170: \"1. La permanencia en una categoria... por mas del doble del tiempo para cada categoria.\" \"2. Si el profesor mantiene un indice academico inferior a 7,5 puntos...\". \"9. Haber sido rechazado el trabajo de ascenso en el escalafon o el de merito para optar a personal ordinario.\" docs/normativa/institutional-decisions.yaml DEC-01/DEC-03/DEC-09 conflicting_rules incluyen REG-RPA-ART-170; ratification_status: PENDING_UNEG; blocking_gate_active: true.",
+      "remediation_hypothesis": "Ratificar DEC-01, DEC-03 y DEC-09 para unificar el tratamiento sancionatorio del desempeño, la permanencia y el rechazo de trabajo de ascenso."
+    },
+    {
+      "temp_id": "ASC-F12",
+      "unit_id": "REG-RPA-ART-005",
+      "stratum": "norm",
+      "severity": "P1_HIGH",
+      "evidence_class": "NORMATIVE",
+      "conflict_type": "LEGAL_HIERARCHY_CONFLICT",
+      "decision_class": "CLASS_3_FLOW_BLOCKING",
+      "canonical_locations": [
+        "docs/normativa/rule-catalog.yaml#REG-RPA-ART-005",
+        "docs/normativa/institutional-decisions.yaml#DEC-19"
+      ],
+      "defect_description": "REG-RPA-ART-005 (categorias Asociado y Titular solo se obtienen por ascenso) figura en conflicting_rules de DEC-19 (CLASS_3_FLOW_BLOCKING, PENDING_UNEG, blocking_gate_active: true), que declara conflicto de jerarquia legal con fuentes externas de nivel 1 (CRBV, Ley de Universidades, LOPA, Reglamento General UNEG) no auditadas. La regla esta en el inventario norm y su base legal externa no esta confirmada ni ratificada.",
+      "evidence_quote": "docs/normativa/rule-catalog.yaml REG-RPA-ART-005: \"...los que ostenten las categorias de Asociado y Titular, las cuales solo se obtienen por ascenso.\" docs/normativa/institutional-decisions.yaml DEC-19: conflicting_rules [REG-RPA-ART-005, REG-RPA-ART-088, REG-RPA-ART-169, REG-RPA-ART-178, REG-RPA-ART-180, REG-RPA-ART-188, REG-RCO-ART-005]; ratification_status: PENDING_UNEG; blocking_gate_active: true; conflict_type: LEGAL_HIERARCHY_CONFLICT.",
+      "remediation_hypothesis": "Ratificar DEC-19 tras auditar las fuentes externas de nivel 1 y confirmar la base legal de ART-005."
+    },
+    {
+      "temp_id": "ASC-F13",
+      "unit_id": "HU-ASC-17",
+      "stratum": "hu",
+      "severity": "P1_HIGH",
+      "evidence_class": "NORMATIVE",
+      "conflict_type": "NORMATIVE_ANTINOMY",
+      "decision_class": "CLASS_3_FLOW_BLOCKING",
+      "canonical_locations": [
+        "canonical/stories.yaml#HU-ASC-17",
+        "docs/normativa/rule-catalog.yaml#REG-RPA-ART-068",
+        "docs/normativa/rule-catalog.yaml#REG-RPA-ART-069",
+        "docs/normativa/institutional-decisions.yaml#DEC-09"
+      ],
+      "defect_description": "HU-ASC-17 cubre \"Nuevo trabajo tras primer rechazo (<= 6 meses), ratificacion/cambio de jurado y falta grave por segundo rechazo\", apoyada en RPA Arts. 68 y 69. Ambas reglas tienen DEC-09 (CLASS_3_FLOW_BLOCKING, PENDING_UNEG, blocking_gate_active: true) pendiente de ratificacion sobre si falta grave requiere dos rechazos o uno. La historia depende de una decision no ratificada y por tanto su implementacion de falta grave por segundo rechazo esta bloqueada.",
+      "evidence_quote": "canonical/stories.yaml HU-ASC-17: \"Nuevo trabajo tras primer rechazo (<= 6 meses), ratificacion/cambio de jurado y falta grave por segundo rechazo.\" docs/normativa/institutional-decisions.yaml DEC-09: conflicting_rules [REG-RPA-ART-068, REG-RPA-ART-069, REG-RPA-ART-170]; ratification_status: PENDING_UNEG; blocking_gate_active: true.",
+      "remediation_hypothesis": "Ratificar DEC-09 antes de implementar la logica de falta grave por segundo rechazo en HU-ASC-17."
+    },
+    {
+      "temp_id": "ASC-F14",
+      "unit_id": "HU-ASC-19",
+      "stratum": "hu",
+      "severity": "P1_HIGH",
+      "evidence_class": "NORMATIVE",
+      "conflict_type": "NORMATIVE_ANTINOMY",
+      "decision_class": "CLASS_3_FLOW_BLOCKING",
+      "canonical_locations": [
+        "canonical/stories.yaml#HU-ASC-19",
+        "docs/normativa/institutional-decisions.yaml#DEC-10",
+        "canonical/schema.dbml#solicitud_ascenso"
+      ],
+      "defect_description": "HU-ASC-19 cubre \"Elevacion directa del VRA al CU (<= 30 d.h.), sancion retroactiva y refrendo rectoral\", apoyada en RPA Art. 71. DEC-10 (CLASS_3_FLOW_BLOCKING, PENDING_UNEG, blocking_gate_active: true) detecta antinomia: RPA Art. 18.c atribuye opinion a la Comision Clasificadora en ascenso, mientras RPA Art. 71 permite elevacion directa VRA -> CU. La historia implementa la elevacion directa sin que la decision este ratificada, y schema.dbml solicitud_ascenso anota la misma tension como por verificar.",
+      "evidence_quote": "canonical/stories.yaml HU-ASC-19: \"Elevacion directa del VRA al CU (<= 30 d.h.), sancion retroactiva y refrendo rectoral.\" docs/normativa/institutional-decisions.yaml DEC-10: conflicting_rules [REG-RPA-ART-018, REG-RPA-ART-071]; ratification_status: PENDING_UNEG; blocking_gate_active: true. canonical/schema.dbml solicitud_ascenso note: \"tension interna RPA Art. 18.c intervencion de Comision Clasificadora vs Art. 71 elevacion directa VRA->CU [VERIFICAR CON LA UNIVERSIDAD]\".",
+      "remediation_hypothesis": "Ratificar DEC-10 para definir si el ascenso ordinario requiere opinion de la Comision Clasificadora o permite elevacion directa VRA->CU, antes de implementar HU-ASC-19."
+    },
+    {
+      "temp_id": "ASC-F15",
+      "unit_id": "solicitud_ascenso",
+      "stratum": "db",
+      "severity": "P1_HIGH",
+      "evidence_class": "STRUCTURAL",
+      "conflict_type": "NORMATIVE_ANTINOMY",
+      "decision_class": "CLASS_3_FLOW_BLOCKING",
+      "canonical_locations": [
+        "canonical/schema.dbml#solicitud_ascenso",
+        "docs/normativa/institutional-decisions.yaml#DEC-10",
+        "docs/normativa/rule-catalog.yaml#REG-RPA-ART-018"
+      ],
+      "defect_description": "La tabla solicitud_ascenso (schema.dbml) anota en su note una \"tension interna RPA Art. 18.c intervencion de Comision Clasificadora vs Art. 71 elevacion directa VRA->CU [VERIFICAR CON LA UNIVERSIDAD]\". Esto es el reflejo estructural de DEC-10 (CLASS_3_FLOW_BLOCKING, PENDING_UNEG, blocking_gate_active: true), decision no ratificada que bloquea la definicion del flujo de aprobacion de solicitudes de ascenso en BD.",
+      "evidence_quote": "canonical/schema.dbml solicitud_ascenso note: \"SUBTIPO de tramite regido exclusivamente por el RPA (Arts. 45-71; tension interna RPA Art. 18.c intervencion de Comision Clasificadora vs Art. 71 elevacion directa VRA->CU [VERIFICAR CON LA UNIVERSIDAD]).\" docs/normativa/institutional-decisions.yaml DEC-10: ratification_status: PENDING_UNEG; blocking_gate_active: true; conflict_type: NORMATIVE_ANTINOMY.",
+      "remediation_hypothesis": "Ratificar DEC-10 y definir el modelo de datos de solicitud_ascenso segun la via de aprobacion vigente (Comision Clasificadora o elevacion directa VRA->CU)."
+    }
+  ],
+  "ok_units": {
+    "norm": [
+      "REG-RPA-ART-009",
+      "REG-RPA-ART-020",
+      "REG-RPA-ART-028",
+      "REG-RPA-ART-031",
+      "REG-RPA-ART-035",
+      "REG-RPA-ART-045",
+      "REG-RPA-ART-046",
+      "REG-RPA-ART-047",
+      "REG-RPA-ART-048",
+      "REG-RPA-ART-049",
+      "REG-RPA-ART-052",
+      "REG-RPA-ART-053",
+      "REG-RPA-ART-054",
+      "REG-RPA-ART-056",
+      "REG-RPA-ART-057",
+      "REG-RPA-ART-058",
+      "REG-RPA-ART-061",
+      "REG-RPA-ART-064",
+      "REG-RPA-ART-065",
+      "REG-RPA-ART-078",
+      "REG-RPA-ART-081",
+      "REG-RPA-ART-101",
+      "REG-RPA-ART-104",
+      "REG-RPA-ART-199"
+    ],
+    "hu": [
+      "HU-ASC-01",
+      "HU-ASC-02",
+      "HU-ASC-03",
+      "HU-ASC-04",
+      "HU-ASC-05",
+      "HU-ASC-06",
+      "HU-ASC-07",
+      "HU-ASC-08",
+      "HU-ASC-09",
+      "HU-ASC-10",
+      "HU-ASC-11",
+      "HU-ASC-12",
+      "HU-ASC-13",
+      "HU-ASC-14",
+      "HU-ASC-15",
+      "HU-ASC-16",
+      "HU-ASC-18"
+    ],
+    "db": [
+      "categoria_escalafon",
+      "deposito_trabajo_merito",
+      "distribucion_acta_veredicto",
+      "factor_baremo",
+      "impugnacion_veredicto",
+      "jurado",
+      "miembro_jurado",
+      "postulacion_jurado",
+      "puntaje_baremo",
+      "regla_ascenso",
+      "regla_ingreso_escalafon",
+      "veredicto",
+      "voto_jurado"
+    ],
+    "efsm": [
+      "ASC-T02",
+      "ASC-T03",
+      "ASC-T04",
+      "ASC-T06"
+    ]
+  }
+}
