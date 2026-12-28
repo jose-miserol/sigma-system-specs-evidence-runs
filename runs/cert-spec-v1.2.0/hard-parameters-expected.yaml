@@ -1,0 +1,151 @@
+schema_version: "1.0"
+repository: sigma-system-specs
+parameters:
+  - rule_id: REG-RPA-ART-063
+    parameter_type: DEADLINE
+    seed_code: PLAZO_RPA_ART_63
+    expected_value: 30
+    unit: DIAS_CONTINUOS
+    base_normativa: RPA Art. 63
+    authority_role: ROLE_PRESIDENTE_JURADO
+    source_page: docs/normativa/images/RPA_2022_CU-O-11-249/page-020.png
+    verbatim_quote: "plazo de treinta (30) días continuos para incorporar las observaciones"
+  - rule_id: REG-RPA-ART-068
+    parameter_type: DEADLINE
+    seed_code: PLAZO_RPA_ART_68
+    expected_value: 6
+    unit: MESES
+    base_normativa: RPA Art. 68
+    authority_role: ROLE_CONSEJO_ACADEMICO
+    source_page: docs/normativa/images/RPA_2022_CU-O-11-249/page-021.png
+    verbatim_quote: "no mayor a seis (6) meses para consignar un nuevo trabajo"
+  - rule_id: REG-RPA-ART-070
+    parameter_type: DEADLINE
+    seed_code: PLAZO_RPA_ART_70
+    expected_value: 15
+    unit: DIAS_CONTINUOS
+    base_normativa: RPA Art. 70
+    authority_role: ROLE_JEFE_DEPARTAMENTO
+    source_page: docs/normativa/images/RPA_2022_CU-O-11-249/page-022.png
+    verbatim_quote: "lapso no mayor de quince (15) días continuos después de su aprobación"
+  - rule_id: REG-RPA-ART-071
+    parameter_type: DEADLINE
+    seed_code: PLAZO_RPA_ART_71
+    expected_value: 30
+    unit: DIAS_HABILES
+    base_normativa: RPA Art. 71
+    authority_role: ROLE_VICERRECTOR_ACADEMICO
+    source_page: docs/normativa/images/RPA_2022_CU-O-11-249/page-022.png
+    verbatim_quote: "lapso no mayor a 30 días hábiles, elevará el acta veredicto ante el Consejo Universitario"
+  - rule_id: REG-RPA-ART-041
+    parameter_type: DEADLINE
+    seed_code: PLAZO_RCO_DEFENSA
+    expected_value: 1
+    unit: MESES
+    base_normativa: RPA Art. 41
+    authority_role: ROLE_JURADO
+    source_page: docs/normativa/images/RPA_2022_CU-O-11-249/page-016.png
+    verbatim_quote: "Dicha defensa se realizará un mes después"
+  - rule_id: REG-ICO-NOR-008
+    parameter_type: DEADLINE
+    seed_code: PLAZO_ICO_APERTURA
+    expected_value: 15
+    unit: DIAS_HABILES
+    base_normativa: "DEC-11 (extensión operativa; sin plazo en ICO/RCO)"
+    authority_role: ROLE_JEFE_DEPARTAMENTO
+    source_page: docs/normativa/images/ICO_2006_CU-O-04-182/page-003.png
+    verbatim_quote: "El Concurso de Oposición lo inicia el Jefe del Departamento"
+  - rule_id: REG-RPA-ART-179
+    parameter_type: DEADLINE
+    seed_code: PLAZO_RPA_ART_179_INICIO_15DH
+    expected_value: 15
+    unit: DIAS_HABILES
+    base_normativa: RPA Art. 179
+    authority_role: ROLE_RECTOR
+    source_page: docs/normativa/images/RPA_2022_CU-O-11-249/page-055.png
+    verbatim_quote: "dentro de los quince (15) días hábiles siguientes"
+  - rule_id: REG-RPA-ART-185
+    parameter_type: DEADLINE
+    seed_code: PLAZO_RPA_ART_185_PROPUESTA_10DH
+    expected_value: 10
+    unit: DIAS_HABILES
+    base_normativa: RPA Art. 185
+    authority_role: ROLE_INSTRUCTOR_AVERIGUACION
+    source_page: docs/normativa/images/RPA_2022_CU-O-11-249/page-056.png
+    verbatim_quote: "dentro de los diez (10) días hábiles siguientes"
+  - rule_id: REG-RPA-ART-185
+    parameter_type: DEADLINE
+    seed_code: PLAZO_RPA_ART_185_INFORME_LEGAL_15DH
+    expected_value: 15
+    unit: DIAS_HABILES
+    base_normativa: RPA Art. 185
+    authority_role: ROLE_CONSULTORIA_JURIDICA
+    source_page: docs/normativa/images/RPA_2022_CU-O-11-249/page-056.png
+    verbatim_quote: "informe en un lapso de quince (15) días hábiles"
+  - rule_id: REG-RPA-ART-186
+    parameter_type: DEADLINE
+    seed_code: PLAZO_RPA_ART_186_RESOLUCION_15DH
+    expected_value: 15
+    unit: DIAS_HABILES
+    base_normativa: RPA Art. 186
+    authority_role: ROLE_RECTOR
+    source_page: docs/normativa/images/RPA_2022_CU-O-11-249/page-056.png
+    verbatim_quote: "dentro de los quince (15) días hábiles siguientes"
+  - rule_id: REG-RPA-ART-192
+    parameter_type: CHECK_BOUND
+    check_name: ck_notificacion_numero_cartel
+    expected_value: 3
+    unit: CANTIDAD
+    authority_role: ROLE_DIRECCION_PERSONAL
+    source_page: docs/normativa/images/RPA_2022_CU-O-11-249/page-058.png
+    verbatim_quote: "tres (3) carteles de notificación"
+  - rule_id: REG-RPA-ART-012
+    parameter_type: CHECK_BOUND
+    check_name: ck_permiso_horas_externas_40
+    expected_value: 40
+    unit: CANTIDAD
+    authority_role: ROLE_CONSEJO_UNIVERSITARIO
+    source_page: docs/normativa/images/RPA_2022_CU-O-11-249/page-005.png
+    verbatim_quote: "exceden las cuarenta (40) horas semanales"
+  - rule_id: REG-RPA-ART-049
+    parameter_type: SENIORITY_YEARS
+    expected_value: 2
+    unit: ANOS
+    authority_role: ROLE_CONSEJO_ACADEMICO
+    source_page: docs/normativa/images/RPA_2022_CU-O-11-249/page-017.png
+    verbatim_quote: "mínimo de dos (2) años"
+  - rule_id: REG-RPA-ART-050
+    parameter_type: SENIORITY_YEARS
+    expected_value: 4
+    unit: ANOS
+    authority_role: ROLE_CONSEJO_ACADEMICO
+    source_page: docs/normativa/images/RPA_2022_CU-O-11-249/page-017.png
+    verbatim_quote: "mínimo de cuatro (4) años como Profesor Asistente"
+  - rule_id: REG-RPA-ART-051
+    parameter_type: SENIORITY_YEARS
+    expected_value: 4
+    unit: ANOS
+    authority_role: ROLE_CONSEJO_ACADEMICO
+    source_page: docs/normativa/images/RPA_2022_CU-O-11-249/page-017.png
+    verbatim_quote: "mínimo de cuatro (4) años como Profesor Agregado"
+  - rule_id: REG-RPA-ART-052
+    parameter_type: SENIORITY_YEARS
+    expected_value: 5
+    unit: ANOS
+    authority_role: ROLE_CONSEJO_UNIVERSITARIO
+    source_page: docs/normativa/images/RPA_2022_CU-O-11-249/page-017.png
+    verbatim_quote: "mínimo de cinco (5) años como Profesor Asociado"
+  - rule_id: REG-RPA-ART-058
+    parameter_type: JURY_COUNT
+    expected_value: 3
+    unit: CANTIDAD
+    authority_role: ROLE_CONSEJO_ACADEMICO
+    source_page: docs/normativa/images/RPA_2022_CU-O-11-249/page-019.png
+    verbatim_quote: "tres (03) miembros principales"
+  - rule_id: REG-RCO-ART-023
+    parameter_type: COPIES_COUNT
+    expected_value: 4
+    unit: CANTIDAD
+    authority_role: ROLE_PRESIDENTE_JURADO
+    source_page: docs/normativa/images/RCO_2006_CU-E-03-168/page-006.png
+    verbatim_quote: "acta en original y tres copias"
