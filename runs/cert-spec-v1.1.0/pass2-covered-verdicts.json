@@ -1,0 +1,35 @@
+{
+  "reviewer": "google/gemini-helium-medium",
+  "batch": "covered-sample-and-fsm-depth",
+  "sample_verdicts": [
+    {"rule_id": "REG-ICO-NOR-005", "verdict": "VERIFIED_COVERED", "missing_layer": null, "rationale": "Tablas categoria_escalafon, historial_categoria y regla_ingreso_escalafon existen; HU-OPO-16B/19, endpoint ubicacion y permiso clasificadora:ubicar_postveredicto existen."},
+    {"rule_id": "REG-ICO-NOR-008", "verdict": "VERIFIED_COVERED", "missing_layer": null, "rationale": "Tablas, HU-OPO-04, /api/v1/oposiciones y oposicion:proponer_apertura existen y coinciden."},
+    {"rule_id": "REG-ICO-NOR-009", "verdict": "FALSE_GREEN_REAL_GAP", "missing_layer": "fsm", "rationale": "INSC-T01/T02 en fsm.yaml usan estados REGISTRADA/ADMITIDA inexistentes en enum estado_inscripcion_concurso (INSCRITA -> RECAUDOS_VERIFICADOS / NO_ADMITIDA)."},
+    {"rule_id": "REG-ICO-NOR-011", "verdict": "VERIFIED_COVERED", "missing_layer": null, "rationale": "trabajo_merito (id_titulo_academico, modalidad), HU-OPO-03, endpoint y permiso existen."},
+    {"rule_id": "REG-ICO-NOR-026", "verdict": "FALSE_GREEN_REAL_GAP", "missing_layer": "fsm", "rationale": "fsm.yaml omite UBICADA_POR_COMISION -> INGRESO_SANCIONADO (INSC) y EN_EVALUACION -> CONCLUIDO (CONV)."},
+    {"rule_id": "REG-ICO-PAS-002", "verdict": "VERIFIED_COVERED", "missing_layer": null, "rationale": "concurso_oposicion, tramite, HU-OPO-04, /api/v1/oposiciones y permiso cubren la apertura ante CA."},
+    {"rule_id": "REG-ICO-PAS-003", "verdict": "FALSE_GREEN_REAL_GAP", "missing_layer": "fsm", "rationale": "fsm.yaml carece del estado EN_CONSEJO_ACADEMICO y la transicion EN_CONSEJO_ACADEMICO -> EN_CONSEJO_UNIVERSITARIO / NEGADO."},
+    {"rule_id": "REG-ICO-PAS-005", "verdict": "FALSE_GREEN_REAL_GAP", "missing_layer": "fsm", "rationale": "CONV-T01 usa PROPUESTA -> ABIERTA, ninguno existe en enum estado_concurso_oposicion (EN_CONSEJO_UNIVERSITARIO -> PUBLICADO / NEGADO)."},
+    {"rule_id": "REG-ICO-PAS-009", "verdict": "VERIFIED_COVERED", "missing_layer": null, "rationale": "postulacion_jurado, HU-OPO-08, endpoints y permisos existen."},
+    {"rule_id": "REG-RCO-ART-009", "verdict": "FALSE_GREEN_REAL_GAP", "missing_layer": "fsm", "rationale": "INSC-T01/T02 en fsm.yaml usan REGISTRADA/ADMITIDA inexistentes en estado_inscripcion_concurso."},
+    {"rule_id": "REG-RCO-ART-015", "verdict": "VERIFIED_COVERED", "missing_layer": null, "rationale": "trabajo_merito.cumple_normas_apa, HU-OPO-11, endpoint y permiso existen."},
+    {"rule_id": "REG-RCO-ART-025", "verdict": "FALSE_GREEN_REAL_GAP", "missing_layer": "fsm", "rationale": "fsm.yaml no modela TRABAJO_APROBADO -> UBICADA_POR_COMISION -> INGRESO_SANCIONADO."},
+    {"rule_id": "REG-RPA-ART-006", "verdict": "FALSE_GREEN_REAL_GAP", "missing_layer": "stories,endpoints,permissions", "rationale": "academico_especial existe en BD, pero sin stories/endpoints/permissions enlazados para catalogo/consulta de personal especial."},
+    {"rule_id": "REG-RPA-ART-015", "verdict": "FALSE_GREEN_REAL_GAP", "missing_layer": "db_schema,stories,endpoints,permissions", "rationale": "evaluacion_desempeno_detalle solo guarda calificacion (1-10) y ponderacion, no asignacion de horas/carga academica DE/TC."},
+    {"rule_id": "REG-RPA-ART-031", "verdict": "FALSE_GREEN_REAL_GAP", "missing_layer": "stories", "rationale": "Tablas y endpoint ubicacion existen, pero stories estaba vacio (equivale a HU-OPO-16B/19)."},
+    {"rule_id": "REG-RPA-ART-040", "verdict": "FALSE_GREEN_REAL_GAP", "missing_layer": "fsm", "rationale": "INSC-T01/T02 usan REGISTRADA/ADMITIDA inexistentes en estado_inscripcion_concurso."},
+    {"rule_id": "REG-RPA-ART-048", "verdict": "VERIFIED_COVERED", "missing_layer": null, "rationale": "Tablas, HU-ASC-07/08/09, endpoints y permisos existen y coinciden."},
+    {"rule_id": "REG-RPA-ART-052", "verdict": "FALSE_GREEN_REAL_GAP", "missing_layer": "fsm", "rationale": "ASC-T01/T03/T04 en fsm.yaml usan estados EN_EVALUACION, APROBADA, RECHAZADA inexistentes en los 17 estados de estado_solicitud_ascenso."},
+    {"rule_id": "REG-RPA-ART-053", "verdict": "VERIFIED_COVERED", "missing_layer": null, "rationale": "evaluacion_elegibilidad, funcion_administrativa_academico, HU-ASC-03, endpoints y permisos existen."},
+    {"rule_id": "REG-RPA-ART-055", "verdict": "VERIFIED_COVERED", "missing_layer": null, "rationale": "trabajo_merito, titulo_academico, HU-OPO-03, HU-ASC-02, endpoints y permisos existen."},
+    {"rule_id": "REG-RPA-ART-065", "verdict": "VERIFIED_COVERED", "missing_layer": null, "rationale": "defensa, trabajo_merito, sede, HU-ASC-14, HU-OPO-12, endpoints y permisos existen."},
+    {"rule_id": "REG-RPA-ART-076", "verdict": "VERIFIED_COVERED", "missing_layer": null, "rationale": "academico_especial (ck_auxiliar_requiere_supervisor), contrato_academico, HU-TR-08/09, endpoints y permisos existen."},
+    {"rule_id": "REG-RPA-ART-080", "verdict": "VERIFIED_COVERED", "missing_layer": null, "rationale": "Cubierto funcionalmente por falta_disciplinaria, sancion_disciplinaria y HU-OPO-20A/C/D."},
+    {"rule_id": "REG-RPA-ART-086", "verdict": "VERIFIED_COVERED", "missing_layer": null, "rationale": "periodo_observacion_desempeno, falta_disciplinaria, sancion_disciplinaria, HU-TR-07, HU-OPO-20C y endpoints existen."},
+    {"rule_id": "REG-RPA-ART-187", "verdict": "VERIFIED_COVERED", "missing_layer": null, "rationale": "sancion_disciplinaria.fecha_inicio, HU-OPO-20C, endpoints y permisos existen."}
+  ],
+  "fsm_depth_assessment": {
+    "status": "STRUCTURAL_GAP",
+    "summary": "canonical/fsm.yaml NO es suficiente para Sprint 0 y presenta desalineacion estructural severa con 0001_enums.sql y sigma-ux-api.md §6: solo 2 de sus 18 nombres de estado existen en los enums SQL (BORRADOR y NO_ADMITIDA), y modela 18 transiciones simplificadas frente a 17/10/14 estados reales (86 aristas en §6 / 69 en §8)."
+  }
+}

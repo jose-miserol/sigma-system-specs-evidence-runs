@@ -1,0 +1,476 @@
+{
+  "shard": 8,
+  "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "rules": [
+    {
+      "rule_id": "REG-ICO-SEC-001",
+      "status": "OUT_OF_SPRINT0_SCOPE",
+      "tables": [],
+      "stories": [],
+      "endpoints": [],
+      "fsm_transitions": [],
+      "permissions": [],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-ICO-SEC-002",
+      "status": "OUT_OF_SPRINT0_SCOPE",
+      "tables": [],
+      "stories": [],
+      "endpoints": [],
+      "fsm_transitions": [],
+      "permissions": [],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-ICO-SEC-003",
+      "status": "OUT_OF_SPRINT0_SCOPE",
+      "tables": [],
+      "stories": [],
+      "endpoints": [],
+      "fsm_transitions": [],
+      "permissions": [],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-ICO-NOR-001",
+      "status": "COVERED",
+      "tables": ["concurso_oposicion", "tramite"],
+      "stories": ["HU-OPO-04", "HU-OPO-05"],
+      "endpoints": ["/api/v1/oposiciones", "/api/v1/oposiciones/{concursoId}/sancion-apertura"],
+      "fsm_transitions": ["CONV-T01"],
+      "permissions": ["oposicion:proponer_apertura", "oposicion:sancionar_apertura"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-ICO-NOR-002",
+      "status": "COVERED",
+      "tables": ["concurso_oposicion", "tramite", "decision_instancia", "area_conocimiento", "departamento_academico"],
+      "stories": ["HU-OPO-04", "HU-OPO-05"],
+      "endpoints": ["/api/v1/oposiciones", "/api/v1/oposiciones/{concursoId}/aval-cad", "/api/v1/oposiciones/{concursoId}/aprobacion-ca", "/api/v1/oposiciones/{concursoId}/presentacion-cu"],
+      "fsm_transitions": [],
+      "permissions": ["oposicion:proponer_apertura", "oposicion:autorizar_apertura", "oposicion:presentar_apertura_cu"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-ICO-NOR-003",
+      "status": "COVERED",
+      "tables": ["trabajo_merito", "jurado", "defensa"],
+      "stories": ["HU-OPO-11", "HU-OPO-12"],
+      "endpoints": ["/api/v1/inscripciones-oposicion/{inscripcionId}/trabajos", "/api/v1/inscripciones-oposicion/{inscripcionId}/defensa/presentacion", "/api/v1/jurados/oposicion/{juradoId}/defensas"],
+      "fsm_transitions": [],
+      "permissions": ["oposicion:consignar_trabajo", "oposicion:defender_trabajo", "jurado:evaluar_defensa"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-ICO-NOR-004",
+      "status": "COVERED",
+      "tables": ["dedicacion", "regla_ingreso_escalafon", "credito_postgrado", "evaluacion_elegibilidad", "evaluacion_desempeno_academico", "plan_formacion", "institucion_educativa", "titulo_academico"],
+      "stories": ["HU-OPO-01", "HU-OPO-02"],
+      "endpoints": ["/api/v1/oposiciones/{concursoId}/mi-elegibilidad", "/api/v1/oposiciones/{concursoId}/mi-elegibilidad/evaluaciones"],
+      "fsm_transitions": [],
+      "permissions": ["oposicion:consultar_elegibilidad"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-ICO-NOR-005",
+      "status": "COVERED",
+      "tables": ["categoria_escalafon", "historial_categoria", "regla_ingreso_escalafon"],
+      "stories": ["HU-OPO-16B", "HU-OPO-19"],
+      "endpoints": ["/api/v1/clasificadora/inscripciones/{inscripcionId}/ubicacion"],
+      "fsm_transitions": [],
+      "permissions": ["clasificadora:ubicar_postveredicto"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-ICO-NOR-006",
+      "status": "COVERED",
+      "tables": ["regla_ingreso_escalafon", "institucion_educativa", "experiencia_laboral", "dedicacion"],
+      "stories": ["HU-OPO-01", "HU-OPO-02"],
+      "endpoints": ["/api/v1/oposiciones/{concursoId}/mi-elegibilidad"],
+      "fsm_transitions": [],
+      "permissions": ["oposicion:consultar_elegibilidad"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-ICO-NOR-007",
+      "status": "COVERED",
+      "tables": ["concurso_oposicion", "tramite", "area_conocimiento", "departamento_academico"],
+      "stories": ["HU-OPO-04", "HU-OPO-05"],
+      "endpoints": ["/api/v1/oposiciones", "/api/v1/oposiciones/{concursoId}/requerimiento-presupuesto", "/api/v1/oposiciones/{concursoId}/certificacion-presupuestaria"],
+      "fsm_transitions": [],
+      "permissions": ["oposicion:gestionar_presupuesto", "presupuesto:certificar_oposicion", "oposicion:proponer_apertura"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-ICO-NOR-008",
+      "status": "COVERED",
+      "tables": ["concurso_oposicion", "tramite", "departamento_academico", "area_conocimiento"],
+      "stories": ["HU-OPO-04"],
+      "endpoints": ["/api/v1/oposiciones"],
+      "fsm_transitions": [],
+      "permissions": ["oposicion:proponer_apertura"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-ICO-NOR-009",
+      "status": "COVERED",
+      "tables": ["inscripcion_concurso", "requisito_recaudo", "tipo_recaudo", "recaudo_tramite", "credito_postgrado", "evaluacion_desempeno_academico"],
+      "stories": ["HU-OPO-07"],
+      "endpoints": ["/api/v1/oposiciones/{concursoId}/inscripciones", "/api/v1/inscripciones-oposicion/{inscripcionId}/verificacion-area"],
+      "fsm_transitions": ["INSC-T01", "INSC-T02"],
+      "permissions": ["oposicion:inscribirse", "oposicion:recibir_inscripciones", "clasificadora:evaluar_recaudos"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-ICO-NOR-010",
+      "status": "COVERED",
+      "tables": ["trabajo_merito"],
+      "stories": ["HU-OPO-03", "HU-OPO-11"],
+      "endpoints": ["/api/v1/inscripciones-oposicion/{inscripcionId}/trabajos"],
+      "fsm_transitions": [],
+      "permissions": ["oposicion:consignar_trabajo"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-ICO-NOR-011",
+      "status": "COVERED",
+      "tables": ["trabajo_merito", "titulo_academico"],
+      "stories": ["HU-OPO-03"],
+      "endpoints": ["/api/v1/inscripciones-oposicion/{inscripcionId}/trabajos"],
+      "fsm_transitions": [],
+      "permissions": ["oposicion:consignar_trabajo"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-ICO-NOR-012",
+      "status": "COVERED",
+      "tables": ["tutoria_academica", "impedimento_persona", "persona", "academico_ordinario"],
+      "stories": ["HU-TR-04"],
+      "endpoints": ["/api/v1/tutorias", "/api/v1/tutorias/{tutoriaId}/aceptacion", "/api/v1/tutorias/{tutoriaId}/impedimentos", "/api/v1/tutorias/{tutoriaId}/sustitucion"],
+      "fsm_transitions": [],
+      "permissions": ["tutoria:designar_sustituir", "tutoria:aceptar_o_impedimento"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-ICO-NOR-013",
+      "status": "COVERED",
+      "tables": ["trabajo_merito", "titulo_academico"],
+      "stories": ["HU-OPO-03", "HU-OPO-11"],
+      "endpoints": ["/api/v1/inscripciones-oposicion/{inscripcionId}/trabajos"],
+      "fsm_transitions": [],
+      "permissions": ["oposicion:consignar_trabajo"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-ICO-NOR-014",
+      "status": "COVERED",
+      "tables": ["trabajo_merito"],
+      "stories": ["HU-OPO-11"],
+      "endpoints": ["/api/v1/inscripciones-oposicion/{inscripcionId}/trabajos"],
+      "fsm_transitions": [],
+      "permissions": ["oposicion:consignar_trabajo"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-ICO-NOR-015",
+      "status": "COVERED",
+      "tables": ["trabajo_merito"],
+      "stories": ["HU-OPO-11"],
+      "endpoints": ["/api/v1/inscripciones-oposicion/{inscripcionId}/trabajos"],
+      "fsm_transitions": [],
+      "permissions": ["oposicion:consignar_trabajo"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-ICO-NOR-016",
+      "status": "COVERED",
+      "tables": ["deposito_trabajo_merito", "trabajo_merito"],
+      "stories": ["HU-OPO-15"],
+      "endpoints": ["/api/v1/inscripciones-oposicion/{inscripcionId}/depositos", "/api/v1/inscripciones-oposicion/{inscripcionId}/verificacion-deposito"],
+      "fsm_transitions": [],
+      "permissions": ["oposicion:depositar_ejemplares", "oposicion:recibir_acta_deposito"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-ICO-NOR-017",
+      "status": "COVERED",
+      "tables": ["trabajo_merito", "coautor_trabajo_merito"],
+      "stories": ["HU-OPO-11"],
+      "endpoints": ["/api/v1/inscripciones-oposicion/{inscripcionId}/trabajos"],
+      "fsm_transitions": [],
+      "permissions": ["oposicion:consignar_trabajo", "oposicion:verificar_admisibilidad"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-ICO-NOR-018",
+      "status": "COVERED",
+      "tables": ["defensa"],
+      "stories": ["HU-OPO-12"],
+      "endpoints": ["/api/v1/jurados/oposicion/{juradoId}/defensas"],
+      "fsm_transitions": [],
+      "permissions": ["oposicion:fijar_defensa", "jurado:evaluar_defensa"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-ICO-NOR-019",
+      "status": "COVERED",
+      "tables": ["jurado", "miembro_jurado", "postulacion_jurado", "categoria_escalafon"],
+      "stories": ["HU-OPO-08", "HU-OPO-09"],
+      "endpoints": ["/api/v1/inscripciones-oposicion/{inscripcionId}/jurado", "/api/v1/inscripciones-oposicion/{inscripcionId}/candidatos-jurado", "/api/v1/jurados/oposicion/{juradoId}/aceptacion-tutor-nato"],
+      "fsm_transitions": [],
+      "permissions": ["jurado:designar", "jurado:proponer_candidatos", "oposicion:integrar_jurado_nato"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-ICO-NOR-020",
+      "status": "COVERED",
+      "tables": ["miembro_jurado", "impedimento_persona"],
+      "stories": ["HU-OPO-10"],
+      "endpoints": ["/api/v1/jurados/oposicion/{juradoId}/impedimentos", "/api/v1/jurados/oposicion/{juradoId}/recusaciones"],
+      "fsm_transitions": [],
+      "permissions": ["jurado:declarar_impedimento", "oposicion:recusar_jurado"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-ICO-NOR-021",
+      "status": "COVERED",
+      "tables": ["miembro_jurado"],
+      "stories": ["HU-OPO-10"],
+      "endpoints": ["/api/v1/jurados/oposicion/{juradoId}/inasistencias"],
+      "fsm_transitions": [],
+      "permissions": ["jurado:notificar_imposibilidad"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-ICO-NOR-022",
+      "status": "COVERED",
+      "tables": ["veredicto", "impugnacion_veredicto"],
+      "stories": ["HU-OPO-13A", "HU-OPO-14"],
+      "endpoints": ["/api/v1/jurados/oposicion/{juradoId}/veredicto", "/api/v1/inscripciones-oposicion/{inscripcionId}/impugnaciones", "/api/v1/inscripciones-oposicion/{inscripcionId}/impugnaciones/{veredictoId}/acuse-departamento", "/api/v1/inscripciones-oposicion/{inscripcionId}/impugnaciones/{veredictoId}/resolucion"],
+      "fsm_transitions": ["INSC-T03", "INSC-T04"],
+      "permissions": ["jurado:emitir_veredicto", "oposicion:apelar_forma", "oposicion:recibir_impugnacion", "veredicto:resolver_impugnacion"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-ICO-NOR-023",
+      "status": "COVERED",
+      "tables": ["veredicto", "voto_jurado", "distribucion_acta_veredicto"],
+      "stories": ["HU-OPO-13A", "HU-OPO-13B"],
+      "endpoints": ["/api/v1/jurados/oposicion/{juradoId}/veredicto", "/api/v1/jurados/oposicion/{juradoId}/veredicto/votos/mi-voto-salvado", "/api/v1/inscripciones-oposicion/{inscripcionId}/actas-ca", "/api/v1/inscripciones-oposicion/{inscripcionId}/actas-ca/acuse"],
+      "fsm_transitions": ["INSC-T03", "INSC-T04"],
+      "permissions": ["jurado:emitir_veredicto", "jurado:salvar_voto", "veredicto:recibir_rechazo_voto"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-ICO-NOR-024",
+      "status": "COVERED",
+      "tables": ["falta_disciplinaria"],
+      "stories": ["HU-OPO-20C"],
+      "endpoints": ["/api/v1/disciplina/expedientes/{faltaDisciplinariaId}/sancion"],
+      "fsm_transitions": [],
+      "permissions": ["disciplina:sancionar_grave"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-ICO-NOR-025",
+      "status": "COVERED",
+      "tables": ["inscripcion_concurso", "historial_categoria", "categoria_escalafon", "regla_ingreso_escalafon", "academico_ordinario"],
+      "stories": ["HU-OPO-16B"],
+      "endpoints": ["/api/v1/clasificadora/inscripciones/{inscripcionId}/ubicacion"],
+      "fsm_transitions": [],
+      "permissions": ["clasificadora:ubicar_postveredicto"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-ICO-NOR-026",
+      "status": "COVERED",
+      "tables": ["inscripcion_concurso", "concurso_oposicion", "acto_administrativo", "decision_instancia"],
+      "stories": ["HU-OPO-16B", "HU-OPO-17"],
+      "endpoints": ["/api/v1/inscripciones-oposicion/{inscripcionId}/elevacion-cu", "/api/v1/inscripciones-oposicion/{inscripcionId}/presentacion-clasificadora", "/api/v1/inscripciones-oposicion/{inscripcionId}/sancion-nombramiento", "/api/v1/jurados/oposicion/{juradoId}/veredicto/remision-vra"],
+      "fsm_transitions": [],
+      "permissions": ["oposicion:elevar_cu", "oposicion:presentar_clasificadora", "oposicion:sancionar_nombrar", "oposicion:remitir_expediente_vra"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-ICO-PAS-001",
+      "status": "COVERED",
+      "tables": ["concurso_oposicion", "decision_instancia"],
+      "stories": ["HU-OPO-04"],
+      "endpoints": ["/api/v1/oposiciones/{concursoId}/aval-cad"],
+      "fsm_transitions": [],
+      "permissions": ["oposicion:autorizar_apertura"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-ICO-PAS-002",
+      "status": "COVERED",
+      "tables": ["concurso_oposicion", "tramite"],
+      "stories": ["HU-OPO-04"],
+      "endpoints": ["/api/v1/oposiciones"],
+      "fsm_transitions": [],
+      "permissions": ["oposicion:proponer_apertura"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-ICO-PAS-003",
+      "status": "COVERED",
+      "tables": ["decision_instancia"],
+      "stories": ["HU-OPO-05"],
+      "endpoints": ["/api/v1/oposiciones/{concursoId}/aprobacion-ca"],
+      "fsm_transitions": [],
+      "permissions": ["oposicion:autorizar_apertura"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-ICO-PAS-004",
+      "status": "COVERED",
+      "tables": ["concurso_oposicion", "decision_instancia"],
+      "stories": ["HU-OPO-05"],
+      "endpoints": ["/api/v1/oposiciones/{concursoId}/presentacion-cu"],
+      "fsm_transitions": [],
+      "permissions": ["oposicion:presentar_apertura_cu"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-ICO-PAS-005",
+      "status": "COVERED",
+      "tables": ["decision_instancia", "concurso_oposicion"],
+      "stories": ["HU-OPO-05"],
+      "endpoints": ["/api/v1/oposiciones/{concursoId}/sancion-apertura"],
+      "fsm_transitions": ["CONV-T01"],
+      "permissions": ["oposicion:sancionar_apertura"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-ICO-PAS-006",
+      "status": "COVERED",
+      "tables": ["concurso_oposicion"],
+      "stories": ["HU-OPO-06"],
+      "endpoints": ["/api/v1/oposiciones/{concursoId}/publicacion"],
+      "fsm_transitions": [],
+      "permissions": ["oposicion:publicar_convocatoria"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-ICO-PAS-007",
+      "status": "COVERED",
+      "tables": ["inscripcion_concurso", "academico_especial"],
+      "stories": ["HU-OPO-07"],
+      "endpoints": ["/api/v1/oposiciones/{concursoId}/inscripciones"],
+      "fsm_transitions": [],
+      "permissions": ["oposicion:inscribirse"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-ICO-PAS-008",
+      "status": "COVERED",
+      "tables": ["recaudo_tramite", "requisito_recaudo", "inscripcion_concurso"],
+      "stories": ["HU-OPO-07"],
+      "endpoints": ["/api/v1/inscripciones-oposicion/{inscripcionId}/verificacion-area", "/api/v1/clasificadora/inscripciones/{inscripcionId}/evaluacion-recaudos"],
+      "fsm_transitions": ["INSC-T01", "INSC-T02"],
+      "permissions": ["oposicion:recibir_inscripciones", "clasificadora:evaluar_recaudos"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-ICO-PAS-009",
+      "status": "COVERED",
+      "tables": ["postulacion_jurado", "concurso_oposicion"],
+      "stories": ["HU-OPO-08"],
+      "endpoints": ["/api/v1/oposiciones/{concursoId}/cronograma", "/api/v1/inscripciones-oposicion/{inscripcionId}/candidatos-jurado"],
+      "fsm_transitions": [],
+      "permissions": ["oposicion:elaborar_cronograma", "jurado:proponer_candidatos"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-ICO-PAS-010",
+      "status": "COVERED",
+      "tables": ["jurado", "miembro_jurado", "postulacion_jurado"],
+      "stories": ["HU-OPO-09"],
+      "endpoints": ["/api/v1/inscripciones-oposicion/{inscripcionId}/jurado"],
+      "fsm_transitions": [],
+      "permissions": ["jurado:designar"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-ICO-PAS-011",
+      "status": "COVERED",
+      "tables": ["defensa", "trabajo_merito", "jurado"],
+      "stories": ["HU-OPO-11", "HU-OPO-12"],
+      "endpoints": ["/api/v1/inscripciones-oposicion/{inscripcionId}/defensa/presentacion", "/api/v1/jurados/oposicion/{juradoId}/defensas"],
+      "fsm_transitions": [],
+      "permissions": ["oposicion:defender_trabajo", "oposicion:fijar_defensa"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-ICO-PAS-012",
+      "status": "COVERED",
+      "tables": ["jurado", "miembro_jurado", "veredicto"],
+      "stories": ["HU-OPO-12", "HU-OPO-13A"],
+      "endpoints": ["/api/v1/jurados/oposicion/{juradoId}/defensas/{defensaId}/evaluacion", "/api/v1/jurados/oposicion/{juradoId}/veredicto"],
+      "fsm_transitions": [],
+      "permissions": ["jurado:evaluar_defensa", "jurado:emitir_veredicto"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-ICO-PAS-013",
+      "status": "COVERED",
+      "tables": ["veredicto", "distribucion_acta_veredicto"],
+      "stories": ["HU-OPO-13A", "HU-OPO-13B"],
+      "endpoints": ["/api/v1/jurados/oposicion/{juradoId}/veredicto", "/api/v1/inscripciones-oposicion/{inscripcionId}/actas-ca", "/api/v1/inscripciones-oposicion/{inscripcionId}/actas-ca/acuse"],
+      "fsm_transitions": ["INSC-T03", "INSC-T04"],
+      "permissions": ["jurado:emitir_veredicto", "veredicto:recibir_rechazo_voto"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-ICO-PAS-014",
+      "status": "COVERED",
+      "tables": ["jurado", "acto_administrativo", "decision_instancia"],
+      "stories": ["HU-OPO-16B"],
+      "endpoints": ["/api/v1/jurados/oposicion/{juradoId}/veredicto/remision-vra", "/api/v1/inscripciones-oposicion/{inscripcionId}/presentacion-clasificadora"],
+      "fsm_transitions": [],
+      "permissions": ["oposicion:remitir_expediente_vra", "oposicion:presentar_clasificadora"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-ICO-PAS-015",
+      "status": "COVERED",
+      "tables": ["inscripcion_concurso", "historial_categoria", "categoria_escalafon"],
+      "stories": ["HU-OPO-16B"],
+      "endpoints": ["/api/v1/clasificadora/inscripciones/{inscripcionId}/ubicacion"],
+      "fsm_transitions": [],
+      "permissions": ["clasificadora:ubicar_postveredicto"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-ICO-PAS-016",
+      "status": "COVERED",
+      "tables": ["inscripcion_concurso", "acto_administrativo", "decision_instancia"],
+      "stories": ["HU-OPO-16B"],
+      "endpoints": ["/api/v1/clasificadora/inscripciones/{inscripcionId}/ubicacion"],
+      "fsm_transitions": [],
+      "permissions": ["clasificadora:ubicar_postveredicto"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-ICO-PAS-017",
+      "status": "COVERED",
+      "tables": ["inscripcion_concurso", "concurso_oposicion", "decision_instancia", "acto_administrativo"],
+      "stories": ["HU-OPO-17"],
+      "endpoints": ["/api/v1/inscripciones-oposicion/{inscripcionId}/elevacion-cu"],
+      "fsm_transitions": [],
+      "permissions": ["oposicion:elevar_cu"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-ICO-PAS-018",
+      "status": "COVERED",
+      "tables": ["inscripcion_concurso", "historial_categoria", "acto_administrativo", "decision_instancia"],
+      "stories": ["HU-OPO-17"],
+      "endpoints": ["/api/v1/inscripciones-oposicion/{inscripcionId}/sancion-nombramiento"],
+      "fsm_transitions": [],
+      "permissions": ["oposicion:sancionar_nombrar"],
+      "gap_summary": null
+    }
+  ]
+}

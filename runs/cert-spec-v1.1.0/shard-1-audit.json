@@ -1,0 +1,416 @@
+{
+  "shard": 1,
+  "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "rules": [
+    {
+      "rule_id": "REG-RPA-PRE-001",
+      "status": "OUT_OF_SPRINT0_SCOPE",
+      "tables": [],
+      "stories": [],
+      "endpoints": [],
+      "fsm_transitions": [],
+      "permissions": [],
+      "gap_summary": "Preambulo y listado de resoluciones modificatorias (considerandos): texto declarativo e institucional sin entidad de persistencia ni flujo de software en SIGMA (no hay tabla de considerandos ni endpoint asociado)."
+    },
+    {
+      "rule_id": "REG-RPA-ART-001",
+      "status": "COVERED",
+      "tables": ["personal_academico", "funcion_administrativa_academico"],
+      "stories": [],
+      "endpoints": [],
+      "fsm_transitions": [],
+      "permissions": [],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-002",
+      "status": "OUT_OF_SPRINT0_SCOPE",
+      "tables": [],
+      "stories": [],
+      "endpoints": [],
+      "fsm_transitions": [],
+      "permissions": [],
+      "gap_summary": "Declaracion de vision compartida (calidad, pertinencia, equidad): enunciado declarativo institucional sin entidad de persistencia ni flujo de software."
+    },
+    {
+      "rule_id": "REG-RPA-ART-003",
+      "status": "OUT_OF_SPRINT0_SCOPE",
+      "tables": [],
+      "stories": [],
+      "endpoints": [],
+      "fsm_transitions": [],
+      "permissions": [],
+      "gap_summary": "Concepcion holistica del conocimiento: enunciado declarativo institucional sin entidad de persistencia ni flujo de software."
+    },
+    {
+      "rule_id": "REG-RPA-ART-004",
+      "status": "COVERED",
+      "tables": ["personal_academico"],
+      "stories": [],
+      "endpoints": [],
+      "fsm_transitions": [],
+      "permissions": [],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-005",
+      "status": "COVERED",
+      "tables": ["categoria_escalafon"],
+      "stories": [],
+      "endpoints": [],
+      "fsm_transitions": [],
+      "permissions": [],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-006",
+      "status": "COVERED",
+      "tables": ["academico_especial"],
+      "stories": [],
+      "endpoints": [],
+      "fsm_transitions": [],
+      "permissions": [],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-007",
+      "status": "COVERED",
+      "tables": ["personal_academico"],
+      "stories": [],
+      "endpoints": [],
+      "fsm_transitions": [],
+      "permissions": [],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-008",
+      "status": "COVERED",
+      "tables": ["personal_academico"],
+      "stories": [],
+      "endpoints": [],
+      "fsm_transitions": [],
+      "permissions": [],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-009",
+      "status": "COVERED",
+      "tables": ["academico_especial"],
+      "stories": [],
+      "endpoints": [],
+      "fsm_transitions": [],
+      "permissions": [],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-010",
+      "status": "COVERED",
+      "tables": ["dedicacion"],
+      "stories": [],
+      "endpoints": [],
+      "fsm_transitions": [],
+      "permissions": [],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-011",
+      "status": "COVERED",
+      "tables": ["dedicacion", "historial_dedicacion"],
+      "stories": [],
+      "endpoints": [
+        "/api/v1/escalafon/cambios-dedicacion",
+        "/api/v1/escalafon/cambios-dedicacion/{actoAdministrativoId}/evaluacion-cad",
+        "/api/v1/escalafon/cambios-dedicacion/{actoAdministrativoId}/evaluacion-ca",
+        "/api/v1/escalafon/cambios-dedicacion/{actoAdministrativoId}/sancion-cu"
+      ],
+      "fsm_transitions": [],
+      "permissions": [
+        "dedicacion:solicitar_cambio",
+        "dedicacion:evaluar_cad",
+        "dedicacion:evaluar_ca",
+        "dedicacion:sancionar_cambio"
+      ],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-012",
+      "status": "PARTIAL",
+      "tables": ["dedicacion", "permiso_licencia"],
+      "stories": [],
+      "endpoints": [
+        "/api/v1/escalafon/cambios-dedicacion"
+      ],
+      "fsm_transitions": [],
+      "permissions": [
+        "dedicacion:solicitar_cambio",
+        "dedicacion:evaluar_cad",
+        "dedicacion:evaluar_ca",
+        "dedicacion:sancionar_cambio"
+      ],
+      "gap_summary": "Las 34 horas de Tiempo Completo y el flujo de cambio de dedicacion (CAD/CA/CU) estan modeladas, pero los parrafos sobre permiso de labor externa remunerada (tramite ante Departamento, aprobacion del Consejo Academico y Consejo Universitario; RPA Art. 12 P2-P3) y el limite de 40 horas semanales totales (P3) no tienen flujo de aprobacion ni endpoint en SIGMA: permiso_licencia solo mantiene estados historicos (SOLICITADO/APROBADO/EN_CURSO/CULMINADO) para vistas de antiguedad, sin workflow automatizado."
+    },
+    {
+      "rule_id": "REG-RPA-ART-013",
+      "status": "COVERED",
+      "tables": ["dedicacion"],
+      "stories": [],
+      "endpoints": [],
+      "fsm_transitions": [],
+      "permissions": [],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-014",
+      "status": "COVERED",
+      "tables": ["dedicacion"],
+      "stories": [],
+      "endpoints": [],
+      "fsm_transitions": [],
+      "permissions": [],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-015",
+      "status": "COVERED",
+      "tables": ["evaluacion_desempeno_academico", "evaluacion_desempeno_detalle", "tutoria_academica"],
+      "stories": [],
+      "endpoints": [],
+      "fsm_transitions": [],
+      "permissions": [],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-016",
+      "status": "OUT_OF_SPRINT0_SCOPE",
+      "tables": [],
+      "stories": [],
+      "endpoints": [],
+      "fsm_transitions": [],
+      "permissions": [],
+      "gap_summary": "Clasificada como EXCLUDED_S0_SCOPE: Concurso de Credenciales y operacionalizacion por la Clasificadora son procesos excluidos (sin flujo ni alertas; solo registro historico de antigüedad)."
+    },
+    {
+      "rule_id": "REG-RPA-ART-017",
+      "status": "OUT_OF_SPRINT0_SCOPE",
+      "tables": [],
+      "stories": [],
+      "endpoints": [],
+      "fsm_transitions": [],
+      "permissions": [],
+      "gap_summary": "Clasificada como EXCLUDED_S0_SCOPE: Comision Clasificadora y Concursos de Credenciales (operacionalizacion) son procesos excluidos de Sprint 0."
+    },
+    {
+      "rule_id": "REG-RPA-ART-018",
+      "status": "OUT_OF_SPRINT0_SCOPE",
+      "tables": [],
+      "stories": [],
+      "endpoints": [],
+      "fsm_transitions": [],
+      "permissions": [],
+      "gap_summary": "Clasificada como EXCLUDED_S0_SCOPE: Funciones de la Comision Clasificadora en Concursos de Credenciales (ingreso ordinario y oposicion) son proceso excluido de Sprint 0."
+    },
+    {
+      "rule_id": "REG-RPA-ART-019",
+      "status": "OUT_OF_SPRINT0_SCOPE",
+      "tables": [],
+      "stories": [],
+      "endpoints": [],
+      "fsm_transitions": [],
+      "permissions": [],
+      "gap_summary": "Clasificada como EXCLUDED_S0_SCOPE: Apertura y convocatoria de Concurso de Credenciales (diarios regional y nacional) es proceso excluido de Sprint 0."
+    },
+    {
+      "rule_id": "REG-RPA-ART-020",
+      "status": "OUT_OF_SPRINT0_SCOPE",
+      "tables": [],
+      "stories": [],
+      "endpoints": [],
+      "fsm_transitions": [],
+      "permissions": [],
+      "gap_summary": "Clasificada como EXCLUDED_S0_SCOPE: Ingreso de Miembros Especiales por contrato a tiempo determinado y renovacion en octubre es proceso excluido de Sprint 0."
+    },
+    {
+      "rule_id": "REG-RPA-ART-021",
+      "status": "OUT_OF_SPRINT0_SCOPE",
+      "tables": [],
+      "stories": [],
+      "endpoints": [],
+      "fsm_transitions": [],
+      "permissions": [],
+      "gap_summary": "Clasificada como EXCLUDED_S0_SCOPE: Convocatoria de Concurso de Credenciales para Miembros Especiales es proceso excluido de Sprint 0."
+    },
+    {
+      "rule_id": "REG-RPA-ART-022",
+      "status": "OUT_OF_SPRINT0_SCOPE",
+      "tables": [],
+      "stories": [],
+      "endpoints": [],
+      "fsm_transitions": [],
+      "permissions": [],
+      "gap_summary": "Clasificada como EXCLUDED_S0_SCOPE: Requisitos de ingreso de Personal Academico Contratado (Concurso de Credenciales) es proceso excluido de Sprint 0."
+    },
+    {
+      "rule_id": "REG-RPA-ART-023",
+      "status": "OUT_OF_SPRINT0_SCOPE",
+      "tables": [],
+      "stories": [],
+      "endpoints": [],
+      "fsm_transitions": [],
+      "permissions": [],
+      "gap_summary": "Clasificada como EXCLUDED_S0_SCOPE: Recaudos para Concurso de Credenciales ante la Comision Clasificadora es proceso excluido de Sprint 0."
+    },
+    {
+      "rule_id": "REG-RPA-ART-024",
+      "status": "OUT_OF_SPRINT0_SCOPE",
+      "tables": [],
+      "stories": [],
+      "endpoints": [],
+      "fsm_transitions": [],
+      "permissions": [],
+      "gap_summary": "Clasificada como EXCLUDED_S0_SCOPE: Fases del Concurso de Credenciales (evaluacion de credenciales, entrevista psicológica, evaluación medica) es proceso excluido de Sprint 0."
+    },
+    {
+      "rule_id": "REG-RPA-ART-025",
+      "status": "OUT_OF_SPRINT0_SCOPE",
+      "tables": [],
+      "stories": [],
+      "endpoints": [],
+      "fsm_transitions": [],
+      "permissions": [],
+      "gap_summary": "Clasificada como EXCLUDED_S0_SCOPE: Informe razonado de la Comision Clasificadora y concurso desierto es proceso excluido de Sprint 0."
+    },
+    {
+      "rule_id": "REG-RPA-ART-026",
+      "status": "COVERED",
+      "tables": ["tutoria_academica", "plan_formacion", "actividad_plan_formacion"],
+      "stories": ["HU-TR-04", "HU-TR-05"],
+      "endpoints": [
+        "/api/v1/tutorias",
+        "/api/v1/tutorias/{tutoriaId}/aceptacion",
+        "/api/v1/tutorias/{tutoriaId}/impedimentos",
+        "/api/v1/tutorias/{tutoriaId}/sustitucion",
+        "/api/v1/pifa",
+        "/api/v1/pifa/{planId}/aprobacion-cad",
+        "/api/v1/pifa/{planId}/correctivos",
+        "/api/v1/pifa/{planId}/seguimiento"
+      ],
+      "fsm_transitions": [],
+      "permissions": [
+        "tutoria:designar_sustituir",
+        "tutoria:aceptar_o_impedimento",
+        "pifa:formular",
+        "pifa:aprobar",
+        "pifa:registrar_seguimiento",
+        "pifa:aplicar_correctivos"
+      ],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-027",
+      "status": "PARTIAL",
+      "tables": ["contrato_academico"],
+      "stories": [],
+      "endpoints": [],
+      "fsm_transitions": [],
+      "permissions": [],
+      "gap_summary": "El contrato academico y las causales taxativas de necesidad impostergable (a-g) estan modelados (contrato_academico.causal_necesidad_impostergable), pero no existe permiso ni endpoint especifico para la contratacion por necesidad impostergable ni el rol de propuesta del Vicerrectorado Academico ante el Consejo Universitario (solo existen permisos de revocatoria de nombramiento en /ingresos/actos)."
+    },
+    {
+      "rule_id": "REG-RPA-ART-028",
+      "status": "COVERED",
+      "tables": ["academico_ordinario", "personal_academico"],
+      "stories": [],
+      "endpoints": [],
+      "fsm_transitions": [],
+      "permissions": [],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-029",
+      "status": "COVERED",
+      "tables": ["academico_ordinario", "concurso_oposicion", "inscripcion_concurso"],
+      "stories": ["HU-OPO-07", "HU-OPO-02"],
+      "endpoints": [
+        "/api/v1/clasificadora/inscripciones/{inscripcionId}/ubicacion"
+      ],
+      "fsm_transitions": ["INSC-T01", "INSC-T03"],
+      "permissions": [
+        "clasificadora:ubicar_postveredicto",
+        "oposicion:inscribirse",
+        "oposicion:consultar_elegibilidad"
+      ],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-030",
+      "status": "COVERED",
+      "tables": ["academico_ordinario"],
+      "stories": ["HU-OPO-07"],
+      "endpoints": [
+        "/api/v1/escalafon/traslados",
+        "/api/v1/escalafon/traslados/{actoAdministrativoId}/aprobacion-ca",
+        "/api/v1/escalafon/traslados/{actoAdministrativoId}/sancion-cu"
+      ],
+      "fsm_transitions": [],
+      "permissions": [
+        "escalafon:solicitar_traslado",
+        "escalafon:aprobar_traslado",
+        "escalafon:sancionar_traslado"
+      ],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-031",
+      "status": "COVERED",
+      "tables": ["categoria_escalafon", "regla_ingreso_escalafon", "academico_ordinario"],
+      "stories": [],
+      "endpoints": [
+        "/api/v1/clasificadora/inscripciones/{inscripcionId}/ubicacion"
+      ],
+      "fsm_transitions": [],
+      "permissions": [
+        "clasificadora:ubicar_postveredicto"
+      ],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-032",
+      "status": "COVERED",
+      "tables": ["regla_ingreso_escalafon", "academico_ordinario"],
+      "stories": ["HU-OPO-07", "HU-OPO-02"],
+      "endpoints": [],
+      "fsm_transitions": ["INSC-T01", "INSC-T03"],
+      "permissions": [
+        "clasificadora:ubicar_postveredicto"
+      ],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-033",
+      "status": "COVERED",
+      "tables": ["regla_ingreso_escalafon", "credito_postgrado", "evaluacion_elegibilidad"],
+      "stories": ["HU-OPO-02"],
+      "endpoints": [
+        "/api/v1/escalafon/mi-expediente/evaluaciones-elegibilidad",
+        "/api/v1/clasificadora/inscripciones/{inscripcionId}/evaluacion-recaudos"
+      ],
+      "fsm_transitions": ["INSC-T01"],
+      "permissions": [
+        "escalafon:consultar_propio",
+        "oposicion:consultar_elegibilidad",
+        "clasificadora:evaluar_recaudos"
+      ],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-034",
+      "status": "COVERED",
+      "tables": ["academico_ordinario", "personal_academico", "historial_categoria"],
+      "stories": ["HU-OPO-07"],
+      "endpoints": [],
+      "fsm_transitions": [],
+      "permissions": [],
+      "gap_summary": null
+    }
+  ]
+}

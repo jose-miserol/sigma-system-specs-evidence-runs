@@ -1,0 +1,27 @@
+{
+  "reviewer": "google/gemini-helium-medium",
+  "batch": "gaps-shard-5",
+  "verdicts": [
+    {"rule_id": "REG-RPA-ART-145", "verdict": "GOVERNED_BY_DEC_OR_OUT_OF_S0", "severity": null, "missing_layer": null, "rationale": "PARTIALLY_EXCLUDED_SENIORITY_ONLY en rule-catalog.yaml."},
+    {"rule_id": "REG-RPA-ART-146", "verdict": "GOVERNED_BY_DEC_OR_OUT_OF_S0", "severity": null, "missing_layer": null, "rationale": "PARTIALLY_EXCLUDED_SENIORITY_ONLY en rule-catalog.yaml."},
+    {"rule_id": "REG-RPA-ART-148", "verdict": "GOVERNED_BY_DEC_OR_OUT_OF_S0", "severity": null, "missing_layer": null, "rationale": "PARTIALLY_EXCLUDED_SENIORITY_ONLY en rule-catalog.yaml."},
+    {"rule_id": "REG-RPA-ART-149", "verdict": "GOVERNED_BY_DEC_OR_OUT_OF_S0", "severity": null, "missing_layer": null, "rationale": "PARTIALLY_EXCLUDED_SENIORITY_ONLY + EXT-LOTTT."},
+    {"rule_id": "REG-RPA-ART-150", "verdict": "GOVERNED_BY_DEC_OR_OUT_OF_S0", "severity": null, "missing_layer": null, "rationale": "PARTIALLY_EXCLUDED_SENIORITY_ONLY en rule-catalog.yaml."},
+    {"rule_id": "REG-RPA-ART-151", "verdict": "GOVERNED_BY_DEC_OR_OUT_OF_S0", "severity": null, "missing_layer": null, "rationale": "PARTIALLY_EXCLUDED_SENIORITY_ONLY en rule-catalog.yaml."},
+    {"rule_id": "REG-RPA-ART-152", "verdict": "GOVERNED_BY_DEC_OR_OUT_OF_S0", "severity": null, "missing_layer": null, "rationale": "PARTIALLY_EXCLUDED_SENIORITY_ONLY; causal disciplinaria ya existe en causal_falta."},
+    {"rule_id": "REG-RPA-ART-153", "verdict": "GOVERNED_BY_DEC_OR_OUT_OF_S0", "severity": null, "missing_layer": null, "rationale": "PARTIALLY_EXCLUDED_SENIORITY_ONLY en rule-catalog.yaml."},
+    {"rule_id": "REG-RPA-ART-154", "verdict": "GOVERNED_BY_DEC_OR_OUT_OF_S0", "severity": null, "missing_layer": null, "rationale": "PARTIALLY_EXCLUDED_SENIORITY_ONLY en rule-catalog.yaml."},
+    {"rule_id": "REG-RPA-ART-156", "verdict": "GOVERNED_BY_DEC_OR_OUT_OF_S0", "severity": null, "missing_layer": null, "rationale": "PARTIALLY_EXCLUDED_SENIORITY_ONLY en rule-catalog.yaml."},
+    {"rule_id": "REG-RPA-ART-157", "verdict": "GOVERNED_BY_DEC_OR_OUT_OF_S0", "severity": null, "missing_layer": null, "rationale": "PARTIALLY_EXCLUDED_SENIORITY_ONLY en rule-catalog.yaml."},
+    {"rule_id": "REG-RPA-ART-158", "verdict": "GOVERNED_BY_DEC_OR_OUT_OF_S0", "severity": null, "missing_layer": null, "rationale": "PARTIALLY_EXCLUDED_SENIORITY_ONLY en rule-catalog.yaml."},
+    {"rule_id": "REG-RPA-ART-159", "verdict": "GOVERNED_BY_DEC_OR_OUT_OF_S0", "severity": null, "missing_layer": null, "rationale": "PARTIALLY_EXCLUDED_SENIORITY_ONLY en rule-catalog.yaml."},
+    {"rule_id": "REG-RPA-ART-160", "verdict": "GOVERNED_BY_DEC_OR_OUT_OF_S0", "severity": null, "missing_layer": null, "rationale": "PARTIALLY_EXCLUDED_SENIORITY_ONLY en rule-catalog.yaml."},
+    {"rule_id": "REG-RPA-ART-163", "verdict": "GOVERNED_BY_DEC_OR_OUT_OF_S0", "severity": null, "missing_layer": null, "rationale": "PARTIALLY_EXCLUDED_SENIORITY_ONLY en rule-catalog.yaml."},
+    {"rule_id": "REG-RPA-ART-164", "verdict": "GOVERNED_BY_DEC_OR_OUT_OF_S0", "severity": null, "missing_layer": null, "rationale": "PARTIALLY_EXCLUDED_SENIORITY_ONLY + EXT-REGL-OBVENCIONES-UNEG."},
+    {"rule_id": "REG-RPA-ART-165", "verdict": "GOVERNED_BY_DEC_OR_OUT_OF_S0", "severity": null, "missing_layer": null, "rationale": "PARTIALLY_EXCLUDED_SENIORITY_ONLY (nota: trigger fn_enforce_excedencia_pasiva_limit mencionado en comentarios pero no implementado en migrations)."},
+    {"rule_id": "REG-RPA-ART-166", "verdict": "GOVERNED_BY_DEC_OR_OUT_OF_S0", "severity": null, "missing_layer": null, "rationale": "PARTIALLY_EXCLUDED_SENIORITY_ONLY en rule-catalog.yaml."},
+    {"rule_id": "REG-RPA-ART-169", "verdict": "CONFIRMED_REAL_GAP", "severity": "P2_MEDIUM", "missing_layer": "SCHEMA", "rationale": "Enum causal_falta solo tipifica REPROBACION_CONCURSO_OPOSICION y colapsa las otras 11 causales de falta muy grave en OTRA."},
+    {"rule_id": "REG-RPA-ART-170", "verdict": "CONFIRMED_REAL_GAP", "severity": "P2_MEDIUM", "missing_layer": "SCHEMA", "rationale": "Enum causal_falta omite 170.3, 170.4, 170.6, 170.8 y 170.10 (colapsadas en OTRA)."},
+    {"rule_id": "REG-RPA-ART-171", "verdict": "CONFIRMED_REAL_GAP", "severity": "P2_MEDIUM", "missing_layer": "SCHEMA", "rationale": "Enum causal_falta no incluye ninguna causal propia de falta leve (171.1 ni 171.2) para HU-OPO-20A."}
+  ]
+}

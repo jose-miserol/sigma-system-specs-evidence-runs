@@ -1,0 +1,366 @@
+{
+  "shard": 2,
+  "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "rules": [
+    {
+      "rule_id": "REG-RPA-ART-035",
+      "status": "PARTIAL",
+      "tables": ["persona", "titulo_academico", "experiencia_laboral", "academico_ordinario", "historial_categoria", "recaudo_tramite"],
+      "stories": ["HU-OPO-19"],
+      "endpoints": ["/api/v1/escalafon/traslados", "/api/v1/escalafon/traslados/{actoAdministrativoId}/aprobacion-ca", "/api/v1/escalafon/traslados/{actoAdministrativoId}/sancion-cu"],
+      "fsm_transitions": [],
+      "permissions": ["escalafon:solicitar_traslado", "escalafon:aprobar_traslado", "escalafon:sancionar_traslado"],
+      "gap_summary": "El flujo de traslado/prestacion simultanea desde otra universidad nacional esta modelado (academico_ordinario.modalidad_ingreso, id_institucion_procedencia, historial_categoria.via, HU-OPO-19, endpoints escalafon/traslados y RBAC escalafon:solicitar_traslado/aprobar_traslado/sancionar_traslado), pero no existen columnas que enumeren los 6 documentos exigidos (especialmente la certificación de la Secretaría con títulos de trabajos de ascenso y veredictos de jurados de la universidad de origen y la constancia de conducta, responsabilidad y rendimiento) ni un tipo_tramite de traslado/incorporación ni un endpoint dedicado a presentar esos documentos ante el Consejo Académico."
+    },
+    {
+      "rule_id": "REG-RPA-ART-036",
+      "status": "OUT_OF_SPRINT0_SCOPE",
+      "tables": [],
+      "stories": [],
+      "endpoints": [],
+      "fsm_transitions": [],
+      "permissions": [],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-037",
+      "status": "COVERED",
+      "tables": ["concurso_oposicion", "tramite"],
+      "stories": ["HU-OPO-04", "HU-OPO-05"],
+      "endpoints": ["/api/v1/oposiciones", "/api/v1/oposiciones/{concursoId}/requerimiento-presupuesto", "/api/v1/oposiciones/{concursoId}/aprobacion-ca", "/api/v1/oposiciones/{concursoId}/aval-cad", "/api/v1/oposiciones/{concursoId}/presentacion-cu"],
+      "fsm_transitions": ["CONV-T01", "CONV-T02"],
+      "permissions": ["oposicion:proponer_apertura", "oposicion:autorizar_apertura", "oposicion:gestionar_presupuesto", "presupuesto:certificar_oposicion", "oposicion:presentar_apertura_cu"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-038",
+      "status": "COVERED",
+      "tables": ["concurso_oposicion", "tramite", "acto_administrativo", "instancia", "integrante_instancia"],
+      "stories": ["HU-OPO-04", "HU-OPO-05"],
+      "endpoints": ["/api/v1/oposiciones/{concursoId}/aprobacion-ca", "/api/v1/oposiciones/{concursoId}/aval-cad", "/api/v1/oposiciones/{concursoId}/presentacion-cu", "/api/v1/oposiciones/{concursoId}/sancion-apertura"],
+      "fsm_transitions": ["CONV-T01", "CONV-T02"],
+      "permissions": ["oposicion:autorizar_apertura", "oposicion:sancionar_apertura"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-039",
+      "status": "COVERED",
+      "tables": ["tutoria_academica", "plan_formacion", "evaluacion_desempeno_academico", "personal_academico", "academico_especial"],
+      "stories": ["HU-TR-04", "HU-TR-06A"],
+      "endpoints": ["/api/v1/tutorias", "/api/v1/tutorias/{tutoriaId}/aceptacion", "/api/v1/tutorias/{tutoriaId}/impedimentos", "/api/v1/desempeno/informes", "/api/v1/desempeno/informes/{evaluacionId}/cofirma"],
+      "fsm_transitions": [],
+      "permissions": ["tutoria:designar_sustituir", "tutoria:aceptar_o_impedimento", "desempeno:elaborar_informe", "desempeno:cofirmar_informe"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-040",
+      "status": "COVERED",
+      "tables": ["trabajo_merito", "titulo_academico", "tutoria_academica", "inscripcion_concurso", "plan_formacion", "evaluacion_desempeno_academico"],
+      "stories": ["HU-OPO-03", "HU-OPO-07", "HU-TR-04"],
+      "endpoints": ["/api/v1/inscripciones-oposicion/{inscripcionId}/trabajos", "/api/v1/tutorias", "/api/v1/tutorias/{tutoriaId}/aceptacion"],
+      "fsm_transitions": ["INSC-T01", "INSC-T02"],
+      "permissions": ["oposicion:consignar_trabajo", "tutoria:designar_sustituir"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-041",
+      "status": "COVERED",
+      "tables": ["jurado", "miembro_jurado", "devolucion_mejora", "defensa", "veredicto", "voto_jurado", "impedimento_persona"],
+      "stories": ["HU-OPO-08", "HU-OPO-09", "HU-OPO-10", "HU-OPO-12", "HU-OPO-13A", "HU-OPO-14"],
+      "endpoints": ["/api/v1/inscripciones-oposicion/{inscripcionId}/jurado", "/api/v1/jurados/oposicion/{juradoId}", "/api/v1/jurados/oposicion/{juradoId}/defensas", "/api/v1/jurados/oposicion/{juradoId}/sugerencias-mejoras", "/api/v1/jurados/oposicion/{juradoId}/veredicto", "/api/v1/jurados/oposicion/{juradoId}/impedimentos", "/api/v1/jurados/oposicion/{juradoId}/recusaciones"],
+      "fsm_transitions": ["INSC-T03", "INSC-T04"],
+      "permissions": ["jurado:designar", "jurado:emitir_veredicto", "oposicion:sugerir_mejoras", "oposicion:fijar_defensa", "oposicion:verificar_admisibilidad", "veredicto:resolver_impugnacion", "oposicion:recusar_jurado", "jurado:declarar_impedimento"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-042",
+      "status": "COVERED",
+      "tables": ["concurso_oposicion", "inscripcion_concurso", "historial_categoria", "acto_administrativo"],
+      "stories": ["HU-OPO-05", "HU-OPO-17"],
+      "endpoints": ["/api/v1/oposiciones/{concursoId}/sancion-apertura", "/api/v1/inscripciones-oposicion/{inscripcionId}/sancion-nombramiento"],
+      "fsm_transitions": ["CONV-T03", "CONV-T04"],
+      "permissions": ["oposicion:sancionar_apertura", "oposicion:sancionar_nombrar"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-043",
+      "status": "COVERED",
+      "tables": ["falta_disciplinaria", "inscripcion_concurso", "trabajo_merito"],
+      "stories": ["HU-OPO-13A", "HU-OPO-14"],
+      "endpoints": ["/api/v1/disciplina/expedientes/{faltaDisciplinariaId}/sancion", "/api/v1/disciplina/expedientes/{faltaDisciplinariaId}/sancion-leve"],
+      "fsm_transitions": [],
+      "permissions": ["disciplina:sancionar_grave", "disciplina:sancionar_leve"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-044",
+      "status": "COVERED",
+      "tables": ["falta_disciplinaria", "inscripcion_concurso"],
+      "stories": ["HU-OPO-13A", "HU-OPO-14"],
+      "endpoints": ["/api/v1/disciplina/expedientes/{faltaDisciplinariaId}/sancion"],
+      "fsm_transitions": [],
+      "permissions": ["disciplina:sancionar_grave"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-045",
+      "status": "PARTIAL",
+      "tables": ["regla_ascenso", "historial_categoria", "categoria_escalafon"],
+      "stories": ["HU-ASC-01", "HU-ASC-02", "HU-ASC-05"],
+      "endpoints": ["/api/v1/ascensos", "/api/v1/ascensos/{tramiteId}/trabajos"],
+      "fsm_transitions": ["ASC-T01", "ASC-T03", "ASC-T04"],
+      "permissions": ["ascenso:iniciar_solicitud", "ascenso:consignar_trabajo", "dedicacion:evaluar_cad", "dedicacion:evaluar_ca"],
+      "gap_summary": "La regla remite a requisitos de la Ley de Universidades y del Reglamento General (external_law_refs EXT-LU, EXT-RG-UNEG) que no estan modelados como tabla, columna ni historia en los canónicos; solo se parametrizan los requisitos del RPA (articulos 49-52) en tabla regla_ascenso."
+    },
+    {
+      "rule_id": "REG-RPA-ART-046",
+      "status": "COVERED",
+      "tables": ["solicitud_ascenso", "tramite", "trabajo_merito", "recaudo_tramite", "evaluacion_elegibilidad", "area_conocimiento", "departamento_academico", "acto_administrativo", "decision_instancia"],
+      "stories": ["HU-ASC-05", "HU-ASC-06", "HU-ASC-07"],
+      "endpoints": ["/api/v1/ascensos", "/api/v1/ascensos/{tramiteId}/trabajos", "/api/v1/ascensos/{tramiteId}/recaudos", "/api/v1/ascensos/{tramiteId}/recepcion-area", "/api/v1/ascensos/{tramiteId}/acuerdo-cad"],
+      "fsm_transitions": ["ASC-T01", "ASC-T02"],
+      "permissions": ["ascenso:iniciar_solicitud", "ascenso:consignar_trabajo", "ascenso:recibir_jefatura_area", "ascenso:emitir_acuerdo", "ascenso:sancionar_cu"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-047",
+      "status": "COVERED",
+      "tables": ["evaluacion_desempeno_academico", "evaluacion_elegibilidad", "solicitud_ascenso"],
+      "stories": ["HU-TR-06A", "HU-ASC-05"],
+      "endpoints": ["/api/v1/desempeno/informes", "/api/v1/desempeno/informes/{evaluacionId}/cofirma", "/api/v1/ascensos/{tramiteId}/recaudos"],
+      "fsm_transitions": [],
+      "permissions": ["desempeno:elaborar_informe", "desempeno:cofirmar_informe", "ascenso:iniciar_solicitud", "ascenso:consignar_trabajo"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-048",
+      "status": "COVERED",
+      "tables": ["trabajo_merito", "titulo_academico", "jurado", "miembro_jurado", "postulacion_jurado", "acto_administrativo"],
+      "stories": ["HU-ASC-07", "HU-ASC-08", "HU-ASC-09"],
+      "endpoints": ["/api/v1/ascensos/{tramiteId}/jurado", "/api/v1/ascensos/{tramiteId}/candidatos-jurado", "/api/v1/ascensos/{tramiteId}/terna", "/api/v1/ascensos/{tramiteId}/trabajos"],
+      "fsm_transitions": [],
+      "permissions": ["jurado:designar", "jurado:proponer_candidatos", "ascenso:proponer_terna"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-049",
+      "status": "COVERED",
+      "tables": ["regla_ascenso", "historial_categoria", "historial_dedicacion", "dedicacion", "trabajo_merito", "categoria_escalafon"],
+      "stories": ["HU-ASC-01", "HU-ASC-02", "HU-ASC-05"],
+      "endpoints": ["/api/v1/ascensos", "/api/v1/ascensos/{tramiteId}/trabajos", "/api/v1/escalafon/cambios-dedicacion"],
+      "fsm_transitions": ["ASC-T01", "ASC-T03", "ASC-T04"],
+      "permissions": ["ascenso:iniciar_solicitud", "ascenso:consignar_trabajo", "dedicacion:solicitar_cambio", "dedicacion:evaluar_cad", "dedicacion:evaluar_ca"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-050",
+      "status": "COVERED",
+      "tables": ["regla_ascenso", "titulo_academico", "trabajo_merito", "historial_categoria", "categoria_escalafon"],
+      "stories": ["HU-ASC-02", "HU-ASC-05"],
+      "endpoints": ["/api/v1/ascensos", "/api/v1/ascensos/{tramiteId}/trabajos"],
+      "fsm_transitions": ["ASC-T01", "ASC-T03", "ASC-T04"],
+      "permissions": ["ascenso:iniciar_solicitud", "ascenso:consignar_trabajo"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-051",
+      "status": "COVERED",
+      "tables": ["regla_ascenso", "titulo_academico", "trabajo_merito", "historial_categoria", "categoria_escalafon"],
+      "stories": ["HU-ASC-02", "HU-ASC-05"],
+      "endpoints": ["/api/v1/ascensos", "/api/v1/ascensos/{tramiteId}/trabajos"],
+      "fsm_transitions": ["ASC-T01", "ASC-T03", "ASC-T04"],
+      "permissions": ["ascenso:iniciar_solicitud", "ascenso:consignar_trabajo"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-052",
+      "status": "COVERED",
+      "tables": ["regla_ascenso", "trabajo_merito", "historial_categoria", "categoria_escalafon"],
+      "stories": ["HU-ASC-02", "HU-ASC-05"],
+      "endpoints": ["/api/v1/ascensos", "/api/v1/ascensos/{tramiteId}/trabajos"],
+      "fsm_transitions": ["ASC-T01", "ASC-T03", "ASC-T04"],
+      "permissions": ["ascenso:iniciar_solicitud", "ascenso:consignar_trabajo"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-053",
+      "status": "COVERED",
+      "tables": ["evaluacion_elegibilidad", "funcion_administrativa_academico", "historial_categoria", "falta_disciplinaria", "situacion_administrativa"],
+      "stories": ["HU-ASC-03"],
+      "endpoints": ["/api/v1/escalafon/funciones-administrativas/{funcionAdministrativaId}/exclusion", "/api/v1/escalafon/mi-expediente"],
+      "fsm_transitions": [],
+      "permissions": ["antiguedad:solicitar_exclusion_adm", "disciplina:sancionar_grave", "escalafon:consultar_propio"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-054",
+      "status": "COVERED",
+      "tables": ["trabajo_merito", "categoria_escalafon", "historial_categoria"],
+      "stories": ["HU-ASC-02", "HU-ASC-05"],
+      "endpoints": ["/api/v1/ascensos/{tramiteId}/trabajos"],
+      "fsm_transitions": ["ASC-T01"],
+      "permissions": ["ascenso:consignar_trabajo"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-055",
+      "status": "COVERED",
+      "tables": ["trabajo_merito", "titulo_academico", "institucion_educativa", "inscripcion_concurso", "historial_categoria"],
+      "stories": ["HU-OPO-03", "HU-ASC-02"],
+      "endpoints": ["/api/v1/inscripciones-oposicion/{inscripcionId}/trabajos", "/api/v1/ascensos/{tramiteId}/trabajos"],
+      "fsm_transitions": [],
+      "permissions": ["oposicion:consignar_trabajo", "ascenso:consignar_trabajo"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-056",
+      "status": "COVERED",
+      "tables": ["historial_categoria", "situacion_administrativa", "historial_dedicacion"],
+      "stories": ["HU-ASC-01"],
+      "endpoints": ["/api/v1/escalafon/mi-expediente", "/api/v1/situaciones-administrativas"],
+      "fsm_transitions": [],
+      "permissions": ["antiguedad:mantener_situaciones", "dedicacion:solicitar_cambio"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-057",
+      "status": "COVERED",
+      "tables": ["jurado", "miembro_jurado", "categoria_escalafon", "institucion_educativa", "impedimento_persona"],
+      "stories": ["HU-ASC-09"],
+      "endpoints": ["/api/v1/ascensos/{tramiteId}/jurado", "/api/v1/jurados/ascenso/{juradoId}"],
+      "fsm_transitions": [],
+      "permissions": ["jurado:designar"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-058",
+      "status": "COVERED",
+      "tables": ["jurado", "miembro_jurado", "postulacion_jurado", "acto_administrativo", "instancia", "integrante_instancia"],
+      "stories": ["HU-ASC-07", "HU-ASC-08", "HU-ASC-09"],
+      "endpoints": ["/api/v1/ascensos/{tramiteId}/jurado", "/api/v1/ascensos/{tramiteId}/candidatos-jurado", "/api/v1/ascensos/{tramiteId}/terna"],
+      "fsm_transitions": [],
+      "permissions": ["jurado:designar", "jurado:proponer_candidatos", "ascenso:proponer_terna"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-059",
+      "status": "COVERED",
+      "tables": ["miembro_jurado", "impedimento_persona", "jurado"],
+      "stories": ["HU-ASC-10", "HU-OPO-10"],
+      "endpoints": ["/api/v1/jurados/ascenso/{juradoId}/impedimentos", "/api/v1/jurados/oposicion/{juradoId}/impedimentos", "/api/v1/ascensos/{tramiteId}/jurado/recusaciones", "/api/v1/inscripciones-oposicion/{inscripcionId}/jurado/recusaciones"],
+      "fsm_transitions": [],
+      "permissions": ["jurado:declarar_impedimento", "ascenso:recusar_jurado", "oposicion:recusar_jurado"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-060",
+      "status": "COVERED",
+      "tables": ["impedimento_persona", "miembro_jurado", "jurado"],
+      "stories": ["HU-ASC-10", "HU-OPO-10"],
+      "endpoints": ["/api/v1/jurados/ascenso/{juradoId}/impedimentos", "/api/v1/jurados/oposicion/{juradoId}/impedimentos", "/api/v1/jurados/ascenso/{juradoId}/recusaciones", "/api/v1/inscripciones-oposicion/{inscripcionId}/jurado/recusaciones"],
+      "fsm_transitions": [],
+      "permissions": ["jurado:declarar_impedimento", "ascenso:recusar_jurado", "oposicion:recusar_jurado"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-061",
+      "status": "COVERED",
+      "tables": ["jurado", "miembro_jurado", "defensa", "acto_administrativo", "instancia"],
+      "stories": ["HU-ASC-09", "HU-ASC-11"],
+      "endpoints": ["/api/v1/jurados/ascenso/{juradoId}/defensas", "/api/v1/jurados/ascenso/{juradoId}/reasignacion-presidencia", "/api/v1/jurados/ascenso/{juradoId}/inicio-revision"],
+      "fsm_transitions": [],
+      "permissions": ["ascenso:fijar_defensa", "ascenso:reasignar_presidencia", "jurado:acceder_trabajo"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-062",
+      "status": "COVERED",
+      "tables": ["miembro_jurado", "jurado", "acto_administrativo"],
+      "stories": ["HU-ASC-10"],
+      "endpoints": ["/api/v1/jurados/ascenso/{juradoId}/imposibilidades", "/api/v1/jurados/oposicion/{juradoId}/inasistencias", "/api/v1/jurados/ascenso/{juradoId}/reasignacion-presidencia"],
+      "fsm_transitions": [],
+      "permissions": ["jurado:notificar_imposibilidad", "ascenso:reasignar_presidencia"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-063",
+      "status": "COVERED",
+      "tables": ["devolucion_mejora", "defensa", "trabajo_merito", "miembro_jurado"],
+      "stories": ["HU-ASC-12", "HU-OPO-12"],
+      "endpoints": ["/api/v1/jurados/ascenso/{juradoId}/devoluciones-mejoras", "/api/v1/jurados/ascenso/{juradoId}/reconvocatoria-defensa", "/api/v1/jurados/oposicion/{juradoId}/sugerencias-mejoras"],
+      "fsm_transitions": [],
+      "permissions": ["ascenso:devolver_mejoras", "ascenso:reconvocar_defensa", "oposicion:sugerir_mejoras"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-064",
+      "status": "COVERED",
+      "tables": ["rol_sistema", "usuario_rol", "instancia"],
+      "stories": ["HU-ASC-13"],
+      "endpoints": ["/api/v1/ascensos/{tramiteId}/demoras", "/api/v1/admin/reglas-plazo"],
+      "fsm_transitions": ["ASC-T05"],
+      "permissions": ["ascenso:vigilar_plazos", "ascenso:reportar_demora_vra", "calendario:configurar_plazos"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-065",
+      "status": "COVERED",
+      "tables": ["defensa", "trabajo_merito", "sede"],
+      "stories": ["HU-ASC-14", "HU-OPO-12"],
+      "endpoints": ["/api/v1/jurados/ascenso/{juradoId}/defensas/{defensaId}/evaluacion", "/api/v1/jurados/oposicion/{juradoId}/defensas/{defensaId}/evaluacion"],
+      "fsm_transitions": [],
+      "permissions": ["jurado:evaluar_defensa", "ascenso:defender_trabajo", "oposicion:defender_trabajo"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-066",
+      "status": "COVERED",
+      "tables": ["veredicto", "voto_jurado", "distribucion_acta_veredicto", "defensa"],
+      "stories": ["HU-ASC-15", "HU-OPO-13A", "HU-OPO-13B"],
+      "endpoints": ["/api/v1/jurados/ascenso/{juradoId}/veredicto", "/api/v1/jurados/ascenso/{juradoId}/veredicto/actas", "/api/v1/jurados/ascenso/{juradoId}/veredicto/votos/mi-voto-salvado", "/api/v1/jurados/oposicion/{juradoId}/veredicto", "/api/v1/jurados/oposicion/{juradoId}/veredicto/votos/mi-voto-salvado"],
+      "fsm_transitions": ["ASC-T03", "ASC-T04", "INSC-T03", "INSC-T04"],
+      "permissions": ["jurado:emitir_veredicto", "ascenso:remitir_actas", "jurado:salvar_voto", "veredicto:recibir_rechazo_voto", "oposicion:remitir_expediente_vra"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-067",
+      "status": "COVERED",
+      "tables": ["veredicto", "impugnacion_veredicto", "decision_instancia", "acto_administrativo", "instancia"],
+      "stories": ["HU-ASC-16", "HU-OPO-14"],
+      "endpoints": ["/api/v1/ascensos/{tramiteId}/impugnaciones", "/api/v1/ascensos/{tramiteId}/impugnaciones/{veredictoId}/resolucion", "/api/v1/inscripciones-oposicion/{inscripcionId}/impugnaciones", "/api/v1/inscripciones-oposicion/{inscripcionId}/impugnaciones/{veredictoId}/resolucion", "/api/v1/inscripciones-oposicion/{inscripcionId}/impugnaciones/{veredictoId}/acuse-departamento"],
+      "fsm_transitions": [],
+      "permissions": ["ascenso:apelar_forma", "veredicto:resolver_impugnacion", "oposicion:apelar_forma", "oposicion:recibir_impugnacion"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-068",
+      "status": "COVERED",
+      "tables": ["solicitud_ascenso", "trabajo_merito", "jurado", "miembro_jurado"],
+      "stories": ["HU-ASC-17"],
+      "endpoints": ["/api/v1/ascensos/{tramiteId}/reintento-trabajo", "/api/v1/ascensos/{tramiteId}/jurado/ratificacion-o-reemplazo"],
+      "fsm_transitions": [],
+      "permissions": ["ascenso:consignar_nuevo_trabajo", "jurado:ratificar_o_reemplazo"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-069",
+      "status": "COVERED",
+      "tables": ["falta_disciplinaria", "trabajo_merito", "solicitud_ascenso"],
+      "stories": ["HU-ASC-17"],
+      "endpoints": ["/api/v1/disciplina/expedientes/{faltaDisciplinariaId}/sancion"],
+      "fsm_transitions": ["ASC-T04"],
+      "permissions": ["disciplina:sancionar_grave"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-070",
+      "status": "COVERED",
+      "tables": ["deposito_trabajo_merito", "trabajo_merito", "instancia"],
+      "stories": ["HU-ASC-18", "HU-OPO-15", "HU-OPO-16B"],
+      "endpoints": ["/api/v1/ascensos/{tramiteId}/depositos", "/api/v1/ascensos/{tramiteId}/depositos/{depositoTrabajoId}/validacion-upp", "/api/v1/ascensos/{tramiteId}/verificacion-depositos", "/api/v1/inscripciones-oposicion/{inscripcionId}/depositos", "/api/v1/inscripciones-oposicion/{inscripcionId}/verificacion-deposito"],
+      "fsm_transitions": [],
+      "permissions": ["ascenso:registrar_depositos", "ascenso:recibir_deposito_upp", "ascenso:verificar_depositos", "oposicion:depositar_ejemplares", "oposicion:recibir_acta_deposito"],
+      "gap_summary": null
+    }
+  ]
+}

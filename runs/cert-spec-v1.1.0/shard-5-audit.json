@@ -1,0 +1,356 @@
+{
+  "shard": 5,
+  "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "rules": [
+    {
+      "rule_id": "REG-RPA-ART-141",
+      "status": "OUT_OF_SPRINT0_SCOPE",
+      "tables": [],
+      "stories": [],
+      "endpoints": [],
+      "fsm_transitions": [],
+      "permissions": [],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-142",
+      "status": "OUT_OF_SPRINT0_SCOPE",
+      "tables": [],
+      "stories": [],
+      "endpoints": [],
+      "fsm_transitions": [],
+      "permissions": [],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-143",
+      "status": "COVERED",
+      "tables": ["situacion_administrativa", "permiso_licencia"],
+      "stories": ["HU-TR-02"],
+      "endpoints": ["/api/v1/situaciones-administrativas"],
+      "fsm_transitions": [],
+      "permissions": ["antiguedad:mantener_situaciones"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-144",
+      "status": "COVERED",
+      "tables": ["falta_disciplinaria", "sancion_disciplinaria"],
+      "stories": ["HU-OPO-20A"],
+      "endpoints": ["/api/v1/disciplina/expedientes/{faltaDisciplinariaId}/apertura"],
+      "fsm_transitions": [],
+      "permissions": [],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-145",
+      "status": "PARTIAL",
+      "tables": ["situacion_administrativa", "permiso_licencia"],
+      "stories": ["HU-TR-02"],
+      "endpoints": ["/api/v1/situaciones-administrativas"],
+      "fsm_transitions": [],
+      "permissions": ["antiguedad:mantener_situaciones"],
+      "gap_summary": "permiso_licencia no tiene columna de duracion en dias ni restriccion CHECK que asigne la instancia otorgante segun los rangos de ART-145 (<=2 dias Responsable del Area; 3-5 Jefe de Departamento; 6-15 CAD; >15 Consejo Academico). instancia_otorgante existe como enum pero sin la regla de asignacion por duracion."
+    },
+    {
+      "rule_id": "REG-RPA-ART-146",
+      "status": "PARTIAL",
+      "tables": ["situacion_administrativa", "permiso_licencia"],
+      "stories": ["HU-TR-02"],
+      "endpoints": ["/api/v1/situaciones-administrativas"],
+      "fsm_transitions": [],
+      "permissions": ["antiguedad:mantener_situaciones"],
+      "gap_summary": "permiso_licencia no tiene columna para los hechos o razones invocados en la solicitud, ni contador del numero de permisos concedidos al solicitante, ni validacion del normal desarrollo del servicio (criterios de ART-146 no modelados como campos ni restriccion)."
+    },
+    {
+      "rule_id": "REG-RPA-ART-147",
+      "status": "COVERED",
+      "tables": ["permiso_licencia"],
+      "stories": ["HU-TR-02"],
+      "endpoints": ["/api/v1/situaciones-administrativas"],
+      "fsm_transitions": [],
+      "permissions": ["antiguedad:mantener_situaciones"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-148",
+      "status": "PARTIAL",
+      "tables": ["situacion_administrativa", "permiso_licencia"],
+      "stories": ["HU-TR-02"],
+      "endpoints": ["/api/v1/situaciones-administrativas"],
+      "fsm_transitions": [],
+      "permissions": ["antiguedad:mantener_situaciones"],
+      "gap_summary": "permiso_licencia.remunerado existe como booleano pero no hay columna de dias continuos ni restriccion CHECK que limite los permisos remunerados a treinta (30) dias continuos (ART-148)."
+    },
+    {
+      "rule_id": "REG-RPA-ART-149",
+      "status": "PARTIAL",
+      "tables": ["situacion_administrativa", "permiso_licencia"],
+      "stories": ["HU-TR-02"],
+      "endpoints": ["/api/v1/situaciones-administrativas"],
+      "fsm_transitions": [],
+      "permissions": ["antiguedad:mantener_situaciones"],
+      "gap_summary": "no hay restriccion que vincule remunerado=false con instancia_otorgante=CONSEJO_UNIVERSITARIO ni exija la previa aprobacion del Consejo Academico y del Consejo Asesor Departamental para permisos no remunerados (ART-149)."
+    },
+    {
+      "rule_id": "REG-RPA-ART-150",
+      "status": "PARTIAL",
+      "tables": ["situacion_administrativa", "permiso_licencia"],
+      "stories": ["HU-TR-02"],
+      "endpoints": ["/api/v1/situaciones-administrativas"],
+      "fsm_transitions": [],
+      "permissions": ["antiguedad:mantener_situaciones"],
+      "gap_summary": "permiso_licencia.es_prorroga existe como booleano pero no hay regla ni transicion que restrinja la prórroga al organo que concedio el permiso dentro de los limites de su competencia (ART-150)."
+    },
+    {
+      "rule_id": "REG-RPA-ART-151",
+      "status": "PARTIAL",
+      "tables": ["situacion_administrativa"],
+      "stories": ["HU-TR-02"],
+      "endpoints": ["/api/v1/situaciones-administrativas"],
+      "fsm_transitions": [],
+      "permissions": ["antiguedad:mantener_situaciones"],
+      "gap_summary": "no hay columna de cese de causa ni transicion/guard que exija el reintegro inmediato a labores cuando la causa del permiso cesa antes de la conclusion del plazo concedido (ART-151)."
+    },
+    {
+      "rule_id": "REG-RPA-ART-152",
+      "status": "PARTIAL",
+      "tables": ["situacion_administrativa", "falta_disciplinaria"],
+      "stories": ["HU-TR-02"],
+      "endpoints": ["/api/v1/situaciones-administrativas"],
+      "fsm_transitions": [],
+      "permissions": ["antiguedad:mantener_situaciones"],
+      "gap_summary": "no hay columna de suspension del permiso ni vínculo directo de permiso_licencia a falta_disciplinaria por motivos falsos, documentos alterados o uso indebido del tiempo del permiso (causal USO_INDEBIDO_O_NO_REINTEGRO_PERMISO existe pero sin relacion al permiso)."
+    },
+    {
+      "rule_id": "REG-RPA-ART-153",
+      "status": "PARTIAL",
+      "tables": ["situacion_administrativa"],
+      "stories": ["HU-TR-02"],
+      "endpoints": ["/api/v1/situaciones-administrativas"],
+      "fsm_transitions": [],
+      "permissions": ["antiguedad:mantener_situaciones"],
+      "gap_summary": "no hay columna de comunicacion escrita de reintegro al organo otorgante, copia al supervisor inmediato ni oficio archivado en el expediente del profesor (ART-153 y su Paragrafo Unico)."
+    },
+    {
+      "rule_id": "REG-RPA-ART-154",
+      "status": "PARTIAL",
+      "tables": ["situacion_administrativa", "plazo_tramite"],
+      "stories": ["HU-TR-02"],
+      "endpoints": ["/api/v1/situaciones-administrativas"],
+      "fsm_transitions": [],
+      "permissions": ["antiguedad:mantener_situaciones"],
+      "gap_summary": "no hay regla de plazo de quince (15) dias habiles que derive en instruccion de expediente por falta de reincorporacion tras el vencimiento del permiso (ART-154); plazo_tramite existe generico pero sin este plazo especifico."
+    },
+    {
+      "rule_id": "REG-RPA-ART-155",
+      "status": "COVERED",
+      "tables": ["situacion_administrativa", "comision_servicio"],
+      "stories": ["HU-TR-02"],
+      "endpoints": ["/api/v1/situaciones-administrativas"],
+      "fsm_transitions": [],
+      "permissions": ["antiguedad:mantener_situaciones"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-156",
+      "status": "PARTIAL",
+      "tables": ["situacion_administrativa", "comision_servicio"],
+      "stories": ["HU-TR-02"],
+      "endpoints": ["/api/v1/situaciones-administrativas"],
+      "fsm_transitions": [],
+      "permissions": ["antiguedad:mantener_situaciones"],
+      "gap_summary": "comision_servicio no tiene columna de aprobacion por el Consejo Universitario, ni de solicitud presentada al Rector, ni de aceptacion expresa del profesor (ART-156); solo modela organismo_receptor, objeto, lugar y cargo_o_funcion."
+    },
+    {
+      "rule_id": "REG-RPA-ART-157",
+      "status": "PARTIAL",
+      "tables": ["situacion_administrativa", "comision_servicio"],
+      "stories": ["HU-TR-02"],
+      "endpoints": ["/api/v1/situaciones-administrativas"],
+      "fsm_transitions": [],
+      "permissions": ["antiguedad:mantener_situaciones"],
+      "gap_summary": "comision_servicio no tiene columna de tiempo de duracion, fecha de inicio ni identidad del Director o Supervisor de la Comision de Servicio (ART-157)."
+    },
+    {
+      "rule_id": "REG-RPA-ART-158",
+      "status": "PARTIAL",
+      "tables": ["situacion_administrativa", "comision_servicio"],
+      "stories": ["HU-TR-02"],
+      "endpoints": ["/api/v1/situaciones-administrativas"],
+      "fsm_transitions": [],
+      "permissions": ["antiguedad:mantener_situaciones"],
+      "gap_summary": "no hay columna ni regla que garanticen la preservacion sin interrupcion de los derechos y beneficios academicos durante la Comision de Servicio (ART-158)."
+    },
+    {
+      "rule_id": "REG-RPA-ART-159",
+      "status": "PARTIAL",
+      "tables": ["situacion_administrativa", "comision_servicio"],
+      "stories": ["HU-TR-02"],
+      "endpoints": ["/api/v1/situaciones-administrativas"],
+      "fsm_transitions": [],
+      "permissions": ["antiguedad:mantener_situaciones"],
+      "gap_summary": "comision_servicio no tiene columna de convenio con el organismo interesado ni indicacion de que la Comision de Servicio es no remunerada (ART-159 y su Paragrafo Unico)."
+    },
+    {
+      "rule_id": "REG-RPA-ART-160",
+      "status": "PARTIAL",
+      "tables": ["situacion_administrativa", "comision_servicio"],
+      "stories": ["HU-TR-02"],
+      "endpoints": ["/api/v1/situaciones-administrativas"],
+      "fsm_transitions": [],
+      "permissions": ["antiguedad:mantener_situaciones"],
+      "gap_summary": "comision_servicio.es_prorroga existe pero no hay columna de informe final de actividades al Consejo Universitario ni restriccion del maximo de un (1) ano prorrogable solo por un lapso igual (ART-160 y su Paragrafo Unico)."
+    },
+    {
+      "rule_id": "REG-RPA-ART-161",
+      "status": "COVERED",
+      "tables": ["situacion_administrativa", "excedencia"],
+      "stories": ["HU-TR-02"],
+      "endpoints": ["/api/v1/situaciones-administrativas"],
+      "fsm_transitions": [],
+      "permissions": ["antiguedad:mantener_situaciones"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-162",
+      "status": "COVERED",
+      "tables": ["excedencia"],
+      "stories": ["HU-TR-02"],
+      "endpoints": ["/api/v1/situaciones-administrativas"],
+      "fsm_transitions": [],
+      "permissions": ["antiguedad:mantener_situaciones"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-163",
+      "status": "PARTIAL",
+      "tables": ["situacion_administrativa", "excedencia"],
+      "stories": ["HU-TR-02"],
+      "endpoints": ["/api/v1/situaciones-administrativas"],
+      "fsm_transitions": [],
+      "permissions": ["antiguedad:mantener_situaciones"],
+      "gap_summary": "excedencia no tiene columna de solicitud ante el Consejo Asesor Departamental, ni de informe del Jefe del Departamento, ni de documentos o plan detallado de actividades (ART-163)."
+    },
+    {
+      "rule_id": "REG-RPA-ART-164",
+      "status": "PARTIAL",
+      "tables": ["situacion_administrativa", "excedencia"],
+      "stories": ["HU-TR-02"],
+      "endpoints": ["/api/v1/situaciones-administrativas"],
+      "fsm_transitions": [],
+      "permissions": ["antiguedad:mantener_situaciones"],
+      "gap_summary": "excedencia no tiene columna de remuneracion de la excedencia activa ni referencia al Reglamento de Obvenciones y Subvenciones (ART-164)."
+    },
+    {
+      "rule_id": "REG-RPA-ART-165",
+      "status": "PARTIAL",
+      "tables": ["situacion_administrativa", "excedencia"],
+      "stories": ["HU-TR-02"],
+      "endpoints": ["/api/v1/situaciones-administrativas"],
+      "fsm_transitions": [],
+      "permissions": ["antiguedad:mantener_situaciones"],
+      "gap_summary": "excedencia modela causal PASIVA (cargo de eleccion, alto cargo) pero no tiene columna de duracion de seis (6) anos ni condicion de regreso a la misma situacion academica y de remuneracion (ART-165)."
+    },
+    {
+      "rule_id": "REG-RPA-ART-166",
+      "status": "PARTIAL",
+      "tables": ["situacion_administrativa", "excedencia"],
+      "stories": ["HU-TR-02"],
+      "endpoints": ["/api/v1/situaciones-administrativas"],
+      "fsm_transitions": [],
+      "permissions": ["antiguedad:mantener_situaciones"],
+      "gap_summary": "excedencia no tiene columna de otorgamiento por el Consejo Universitario por duracion de la funcion ni condicion de regreso a la misma situacion academica y de remuneracion al finalizar (ART-166)."
+    },
+    {
+      "rule_id": "REG-RPA-ART-167",
+      "status": "COVERED",
+      "tables": ["excedencia", "personal_academico"],
+      "stories": ["HU-TR-02"],
+      "endpoints": ["/api/v1/situaciones-administrativas"],
+      "fsm_transitions": [],
+      "permissions": ["antiguedad:mantener_situaciones"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-168",
+      "status": "COVERED",
+      "tables": ["falta_disciplinaria"],
+      "stories": ["HU-OPO-20A"],
+      "endpoints": ["/api/v1/disciplina/expedientes/{faltaDisciplinariaId}/apertura"],
+      "fsm_transitions": [],
+      "permissions": [],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-169",
+      "status": "PARTIAL",
+      "tables": ["falta_disciplinaria"],
+      "stories": ["HU-OPO-20A"],
+      "endpoints": ["/api/v1/disciplina/expedientes/{faltaDisciplinariaId}/apertura"],
+      "fsm_transitions": [],
+      "permissions": [],
+      "gap_summary": "causal_falta no enumera las 12 causales de falta muy grave del ART-169; solo contempla REPROBACION_CONCURSO_OPOSICION como MUY_GRAVE (169.11). Faltan valores propios para actividades contra DD.HH. y Constitucion, delito, falta de probidad, vias de hecho, ofensa grave, injuria, insubordinacion, perjuicio patrimonial, propaganda de violencia y comportamiento lesivo a la moral universitaria."
+    },
+    {
+      "rule_id": "REG-RPA-ART-170",
+      "status": "PARTIAL",
+      "tables": ["falta_disciplinaria"],
+      "stories": ["HU-OPO-20C"],
+      "endpoints": ["/api/v1/disciplina/expedientes/{faltaDisciplinariaId}/apertura"],
+      "fsm_transitions": [],
+      "permissions": [],
+      "gap_summary": "causal_falta cubre parcialmente ART-170 (PERMANENCIA_MAYOR_AL_DOBLE/170.1, INDICE_ACADEMICO_INSUFICIENTE/170.2, RECHAZO_TRABAJO_ASCENSO/170.9, USO_INDEBIDO_O_NO_REINTEGRO_PERMISO/170.5 y 170.7) pero falta causal propia para tres amonestaciones en un ano (170.3), negligencia (170.4), falta de toma de posesion (170.5), perjuicio a bienes (170.6), obligaciones como electores (170.8) y rechazo de trabajo de merito (170.9)."
+    },
+    {
+      "rule_id": "REG-RPA-ART-171",
+      "status": "PARTIAL",
+      "tables": ["falta_disciplinaria"],
+      "stories": ["HU-OPO-20A"],
+      "endpoints": ["/api/v1/disciplina/expedientes/{faltaDisciplinariaId}/apertura"],
+      "fsm_transitions": [],
+      "permissions": [],
+      "gap_summary": "causal_falta no enumera las causales de falta leve del ART-171 (inasistencia injustificada a actos universitarios convocados; comportamiento reñido con disciplina academica). tipo_sancion tiene AMONESTACION_VERBAL/ESCRITA pero no hay causal propia de falta leve."
+    },
+    {
+      "rule_id": "REG-RPA-ART-172",
+      "status": "COVERED",
+      "tables": ["sancion_disciplinaria", "falta_disciplinaria", "integrante_instancia"],
+      "stories": ["HU-OPO-20C"],
+      "endpoints": ["/api/v1/disciplina/expedientes/{faltaDisciplinariaId}/sancion", "/api/v1/disciplina/expedientes/{faltaDisciplinariaId}/sancion-leve"],
+      "fsm_transitions": [],
+      "permissions": ["disciplina:sancionar_grave", "disciplina:sancionar_leve"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-173",
+      "status": "COVERED",
+      "tables": ["falta_disciplinaria"],
+      "stories": ["HU-OPO-20D"],
+      "endpoints": ["/api/v1/disciplina/expedientes/{faltaDisciplinariaId}/archivo-rrhh"],
+      "fsm_transitions": [],
+      "permissions": [],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-174",
+      "status": "COVERED",
+      "tables": ["falta_disciplinaria"],
+      "stories": ["HU-OPO-20D"],
+      "endpoints": ["/api/v1/disciplina/expedientes/{faltaDisciplinariaId}/archivo-rrhh"],
+      "fsm_transitions": [],
+      "permissions": [],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-175",
+      "status": "COVERED",
+      "tables": ["falta_disciplinaria", "sancion_disciplinaria"],
+      "stories": ["HU-OPO-20B"],
+      "endpoints": ["/api/v1/disciplina/expedientes/{faltaDisciplinariaId}/apertura"],
+      "fsm_transitions": [],
+      "permissions": ["disciplina:ordenar_apertura"],
+      "gap_summary": null
+    }
+  ]
+}

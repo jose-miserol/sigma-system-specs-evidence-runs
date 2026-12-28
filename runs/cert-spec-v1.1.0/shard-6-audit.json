@@ -1,0 +1,266 @@
+{
+  "shard": 6,
+  "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "rules": [
+    {
+      "rule_id": "REG-RPA-ART-176",
+      "status": "OUT_OF_SPRINT0_SCOPE",
+      "tables": [],
+      "stories": [],
+      "endpoints": [],
+      "fsm_transitions": [],
+      "permissions": [],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-177",
+      "status": "COVERED",
+      "tables": ["falta_disciplinaria", "sancion_disciplinaria", "acto_administrativo", "instancia"],
+      "stories": ["HU-OPO-20C"],
+      "endpoints": ["POST /api/v1/disciplina/expedientes/{faltaDisciplinariaId}/sancion", "POST /api/v1/disciplina/expedientes/{faltaDisciplinariaId}/apertura"],
+      "fsm_transitions": [],
+      "permissions": ["disciplina:sancionar_grave", "disciplina:ordenar_apertura"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-178",
+      "status": "PARTIAL",
+      "tables": ["falta_disciplinaria", "sancion_disciplinaria", "instancia"],
+      "stories": ["HU-OPO-20A"],
+      "endpoints": ["POST /api/v1/disciplina/denuncias-leves", "POST /api/v1/disciplina/expedientes/{faltaDisciplinariaId}/sancion-leve"],
+      "fsm_transitions": [],
+      "permissions": ["disciplina:reportar_falta_leve", "disciplina:sancionar_leve"],
+      "gap_summary": "Se modelan la denuncia de faltas leves por Jefe de Area/Jefe de Departamento/Coordinador de Proyecto de Carrera (disciplina:reportar_falta_leve, POST /disciplina/denuncias-leves; tipo_instancia JEFATURA_AREA, JEFATURA_DEPARTAMENTO, COORDINACION_PROYECTO_CARRERA) y la sancion leve del Rector (disciplina:sancionar_leve, POST .../sancion-leve; HU-OPO-20A). Faltan: (i) el plazo de tres (3) dias para alegar y los tres (3) dias habiles para aplicar la sancion (no hay entrada de regla_plazo para faltas leves; regla_plazo solo cataloga plazos de ascenso RPA Arts. 58-71 y RSI, y plazo_tramite vincula a tramite, no a falta_disciplinaria); (ii) una tabla o endpoint de notificacion de cargos mediante boleta y de alegacion por escrito del investigado."
+    },
+    {
+      "rule_id": "REG-RPA-ART-179",
+      "status": "PARTIAL",
+      "tables": ["falta_disciplinaria", "instancia"],
+      "stories": ["HU-OPO-20B"],
+      "endpoints": ["POST /api/v1/disciplina/expedientes/{faltaDisciplinariaId}/apertura", "GET /api/v1/disciplina/expedientes/{faltaDisciplinariaId}/auditoria-juridica", "POST /api/v1/disciplina/expedientes/{faltaDisciplinariaId}/observaciones-juridicas"],
+      "fsm_transitions": [],
+      "permissions": ["disciplina:ordenar_apertura", "disciplina:cooperar_instruccion"],
+      "gap_summary": "Se modelan la apertura del expediente por el Rector (disciplina:ordenar_apertura, POST .../apertura; ROLE_RECTOR; tipo_instancia RECTORADO) y la cooperacion de la Consultoria Juridica en la instruccion (disciplina:cooperar_instruccion, GET .../auditoria-juridica y POST .../observaciones-juridicas; tipo_instancia CONSULTORIA_JURIDICA citada en RPA Arts. 179 y 185; HU-OPO-20B). Falta el plazo de quince (15) dias habiles para la iniciacion del expediente (no hay entrada de regla_plazo para RPA Art. 179; plazo_tramite no aplica a falta_disciplinaria) y no hay campo de fecha/acuerdo de apertura en falta_disciplinaria."
+    },
+    {
+      "rule_id": "REG-RPA-ART-180",
+      "status": "PARTIAL",
+      "tables": ["falta_disciplinaria", "instancia"],
+      "stories": ["HU-OPO-20B"],
+      "endpoints": ["POST /api/v1/disciplina/expedientes/{faltaDisciplinariaId}/instructor"],
+      "fsm_transitions": [],
+      "permissions": ["disciplina:designar_instructor"],
+      "gap_summary": "Se modelan el nombramiento del Instructor por el Rector (disciplina:designar_instructor, POST .../instructor; ROLE_RECTOR, ROLE_INSTRUCTOR_AVERIGUACION; tipo_instancia INSTRUCTOR_AVERIGUACION citado en RPA Art. 180; HU-OPO-20B). Faltan: (i) el plazo de treinta (30) dias habiles para la averiguacion administrativa y su prorrogacion por una sola vez (no hay entrada de regla_plazo para RPA Art. 180); (ii) la inhibicion o recusacion del Instructor (solo esta modelada para miembros de jurado, no para el instructor)."
+    },
+    {
+      "rule_id": "REG-RPA-ART-181",
+      "status": "PARTIAL",
+      "tables": ["falta_disciplinaria"],
+      "stories": ["HU-OPO-20B"],
+      "endpoints": ["POST /api/v1/disciplina/expedientes/{faltaDisciplinariaId}/sumario/cargos", "POST /api/v1/disciplina/expedientes/{faltaDisciplinariaId}/sumario/pruebas"],
+      "fsm_transitions": [],
+      "permissions": ["disciplina:formular_cargos", "disciplina:evacuar_pruebas"],
+      "gap_summary": "Se modelan la formulación de cargos (disciplina:formular_cargos, POST .../sumario/cargos) y la evacuacion de pruebas (disciplina:evacuar_pruebas, POST .../sumario/pruebas), ambas a cargo del Instructor. Faltan: una tabla o endpoint de expediente foliado en letras y numeros, declaraciones del profesor investigado, declaraciones de testigos y escrito de cargos; la instruccion formal (RPA Arts. 175-191) ocurre fuera de SIGMA (falta_disciplinaria.estado_expediente)."
+    },
+    {
+      "rule_id": "REG-RPA-ART-182",
+      "status": "PARTIAL",
+      "tables": ["falta_disciplinaria", "persona_direccion"],
+      "stories": ["HU-OPO-20B"],
+      "endpoints": ["POST /api/v1/disciplina/expedientes/{faltaDisciplinariaId}/sumario/cargos", "GET /api/v1/disciplina/domicilios/{personaId}"],
+      "fsm_transitions": [],
+      "permissions": ["disciplina:formular_cargos", "disciplina:custodiar_domicilio_sancion"],
+      "gap_summary": "No hay tabla ni endpoint de notificacion de cargos mediante boleta ni del plazo de ocho (8) dias habiles para contestar los cargos (ausente de regla_plazo), ni modelo de apertura del lapso probatorio ante falta de contestacion (RPA Art. 184). Solo existen infraestructura relacionada (estado EN_INSTRUCCION, sumario/cargos, domicilio de notificacion persona_direccion.es_domicilio_notificacion)."
+    },
+    {
+      "rule_id": "REG-RPA-ART-183",
+      "status": "PARTIAL",
+      "tables": ["falta_disciplinaria"],
+      "stories": ["HU-OPO-20B"],
+      "endpoints": ["POST /api/v1/disciplina/expedientes/{faltaDisciplinariaId}/sumario/cargos", "POST /api/v1/disciplina/expedientes/{faltaDisciplinariaId}/sumario/pruebas"],
+      "fsm_transitions": [],
+      "permissions": ["disciplina:formular_cargos", "disciplina:evacuar_pruebas"],
+      "gap_summary": "No hay tabla ni endpoint de contestacion de cargos/escrito de defensa del investigado, de diligencias probatorias solicitadas, ni de constancia de denegacion de diligencias con fundamentos (el Instructor dejara constancia de la negativa). Solo existen endpoints genericos de formulación de cargos y evacuacion de pruebas; la instruccion detallada ocurre fuera de SIGMA."
+    },
+    {
+      "rule_id": "REG-RPA-ART-184",
+      "status": "PARTIAL",
+      "tables": ["falta_disciplinaria"],
+      "stories": ["HU-OPO-20B"],
+      "endpoints": ["POST /api/v1/disciplina/expedientes/{faltaDisciplinariaId}/sumario/pruebas"],
+      "fsm_transitions": [],
+      "permissions": ["disciplina:evacuar_pruebas"],
+      "gap_summary": "Se modela la evacuacion de pruebas (disciplina:evacuar_pruebas, POST .../sumario/pruebas). Faltan: el plazo de ocho (8) dias habiles del lapso probatorio y su prorroga por un tiempo igual por juicio del Instructor (no hay entrada de regla_plazo para RPA Art. 184; no hay tabla de lapso probatorio)."
+    },
+    {
+      "rule_id": "REG-RPA-ART-185",
+      "status": "PARTIAL",
+      "tables": ["falta_disciplinaria", "instancia", "acto_administrativo"],
+      "stories": ["HU-OPO-20B"],
+      "endpoints": ["POST /api/v1/disciplina/expedientes/{faltaDisciplinariaId}/sumario/propuesta", "POST /api/v1/disciplina/expedientes/{faltaDisciplinariaId}/informe-legal"],
+      "fsm_transitions": [],
+      "permissions": ["disciplina:proponer_responsabilidad", "disciplina:emitir_informe_legal"],
+      "gap_summary": "Se modelan la propuesta fundamentada de responsabilidad del Instructor (disciplina:proponer_responsabilidad, POST .../sumario/propuesta) y el informe legal de la Consultoria Juridica (disciplina:emitir_informe_legal, POST .../informe-legal; tipo_instancia CONSULTORIA_JURIDICA citada en RPA Arts. 179 y 185). Faltan: los plazos de diez (10) dias habiles para la propuesta y quince (15) dias habiles para el informe de la Consultoria (no hay entrada de regla_plazo para RPA Art. 185) y no hay tabla de remision del expediente al Rector."
+    },
+    {
+      "rule_id": "REG-RPA-ART-186",
+      "status": "PARTIAL",
+      "tables": ["sancion_disciplinaria", "acto_administrativo"],
+      "stories": ["HU-OPO-20C"],
+      "endpoints": ["POST /api/v1/disciplina/expedientes/{faltaDisciplinariaId}/sancion", "POST /api/v1/disciplina/expedientes/{faltaDisciplinariaId}/sancion-leve"],
+      "fsm_transitions": [],
+      "permissions": ["disciplina:sancionar_grave", "disciplina:sancionar_leve"],
+      "gap_summary": "Se modela que el Rector dicte la resolucion sancionadora (sancion_disciplinaria.id_acto_administrativo, Resolucion motivada del Rector, RPA Arts. 177 y 186; ROLE_RECTOR; HU-OPO-20C). Falta el plazo de quince (15) dias habiles para decidir si procede la sancion (no hay entrada de regla_plazo para RPA Art. 186)."
+    },
+    {
+      "rule_id": "REG-RPA-ART-187",
+      "status": "COVERED",
+      "tables": ["sancion_disciplinaria"],
+      "stories": ["HU-OPO-20C"],
+      "endpoints": ["POST /api/v1/disciplina/expedientes/{faltaDisciplinariaId}/sancion", "POST /api/v1/disciplina/expedientes/{faltaDisciplinariaId}/sancion-leve"],
+      "fsm_transitions": [],
+      "permissions": ["disciplina:sancionar_grave", "disciplina:sancionar_leve"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-188",
+      "status": "COVERED",
+      "tables": ["falta_disciplinaria", "sancion_disciplinaria", "instancia"],
+      "stories": ["HU-OPO-20C"],
+      "endpoints": ["POST /api/v1/disciplina/expedientes/{faltaDisciplinariaId}/apelacion", "POST /api/v1/disciplina/expedientes/{faltaDisciplinariaId}/apelacion/resolucion"],
+      "fsm_transitions": [],
+      "permissions": ["disciplina:recibir_apelacion", "disciplina:resolver_apelacion"],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-189",
+      "status": "PARTIAL",
+      "tables": ["falta_disciplinaria", "instancia"],
+      "stories": ["HU-OPO-20B"],
+      "endpoints": ["POST /api/v1/disciplina/expedientes/{faltaDisciplinariaId}/separacion-cautelar/solicitud", "POST /api/v1/disciplina/expedientes/{faltaDisciplinariaId}/separacion-cautelar/acuerdo"],
+      "fsm_transitions": [],
+      "permissions": ["disciplina:solicitar_separacion", "disciplina:acordar_separacion"],
+      "gap_summary": "Se modelan la solicitud de separacion por el Rector (disciplina:solicitar_separacion, POST .../separacion-cautelar/solicitud) y el acuerdo de separacion por el Consejo Universitario (disciplina:acordar_separacion, POST .../separacion-cautelar/acuerdo; tipo_instancia CONSEJO_UNIVERSITARIO y RECTORADO; HU-OPO-20B). Faltan: una tabla de separacion cautelar y los campos de tiempo estrictamente necesario y de reasignacion de otras funciones al profesor separado."
+    },
+    {
+      "rule_id": "REG-RPA-ART-190",
+      "status": "PARTIAL",
+      "tables": ["falta_disciplinaria"],
+      "stories": ["HU-OPO-20C"],
+      "endpoints": ["POST /api/v1/disciplina/expedientes/{faltaDisciplinariaId}/reconsideracion"],
+      "fsm_transitions": [],
+      "permissions": ["disciplina:decidir_reconsideracion"],
+      "gap_summary": "Se modela la reconsideracion rectoral (disciplina:decidir_reconsideracion, POST .../reconsideracion; ROLE_RECTOR; HU-OPO-20C). Faltan: el plazo de quince (15) dias habiles para que el Rector decida (no hay entrada de regla_plazo para RPA Art. 190), un modelo que impida una segunda reconsideracion del mismo recurso y un campo de estado de reconsideracion en falta_disciplinaria."
+    },
+    {
+      "rule_id": "REG-RPA-ART-191",
+      "status": "PARTIAL",
+      "tables": ["falta_disciplinaria", "instancia"],
+      "stories": ["HU-OPO-20C"],
+      "endpoints": ["POST /api/v1/disciplina/expedientes/{faltaDisciplinariaId}/apelacion", "POST /api/v1/disciplina/expedientes/{faltaDisciplinariaId}/apelacion/resolucion"],
+      "fsm_transitions": [],
+      "permissions": ["disciplina:recibir_apelacion", "disciplina:resolver_apelacion"],
+      "gap_summary": "Se modela la apelacion ante el Consejo de Apelaciones (disciplina:recibir_apelacion/resolver_apelacion; ROLE_CONSEJO_APELACIONES; tipo_instancia CONSEJO_APELACIONES citado en RPA Arts. 188 y 191; HU-OPO-20C). Faltan: el plazo de cinco (5) dias habiles para apelar tras la notificacion de la decision de reconsideracion improcedente (no hay entrada de regla_plazo para RPA Art. 191) y el efecto de agotamiento de la via administrativa, que es declarativo (no hay campo o modelo que lo persista)."
+    },
+    {
+      "rule_id": "REG-RPA-ART-192",
+      "status": "PARTIAL",
+      "tables": ["persona_direccion", "notificacion"],
+      "stories": [],
+      "endpoints": ["GET /api/v1/disciplina/domicilios/{personaId}"],
+      "fsm_transitions": [],
+      "permissions": ["disciplina:custodiar_domicilio_sancion"],
+      "gap_summary": "Existen el domicilio de notificacion (persona_direccion.es_domicilio_notificacion, RPA Art. 192.2), los canales COMUNICACION_ESCRITA y CARTELERA (tres carteles en 15 dias habiles, RPA Art. 192 PU) y fecha_lectura_o_entrega (firma de boleta/acuse) en notificacion, ademas de GET /disciplina/domicilios/{personaId} (disciplina:custodiar_domicilio_sancion). Faltan: un proceso o endpoint de notificacion personal mediante boleta para el expediente disciplinario (notificacion vincula a tramite/plazo_tramite, no a falta_disciplinaria) y una historia de publicación de carteleras."
+    },
+    {
+      "rule_id": "REG-RPA-ART-193",
+      "status": "PARTIAL",
+      "tables": ["persona_direccion", "notificacion"],
+      "stories": [],
+      "endpoints": ["GET /api/v1/disciplina/domicilios/{personaId}"],
+      "fsm_transitions": [],
+      "permissions": ["disciplina:custodiar_domicilio_sancion"],
+      "gap_summary": "Remite al procedimiento del Articulo 192; mismo estado: existen el domicilio de notificacion y los canales de notificacion (escrito personal y cartelera), pero no hay proceso ni endpoint de notificacion personal mediante boleta ni de carteleras para el expediente disciplinario."
+    },
+    {
+      "rule_id": "REG-RPA-ART-194",
+      "status": "OUT_OF_SPRINT0_SCOPE",
+      "tables": [],
+      "stories": [],
+      "endpoints": [],
+      "fsm_transitions": [],
+      "permissions": [],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-195",
+      "status": "PARTIAL",
+      "tables": ["sancion_disciplinaria", "acto_administrativo"],
+      "stories": ["HU-OPO-20C"],
+      "endpoints": ["POST /api/v1/disciplina/expedientes/{faltaDisciplinariaId}/sancion", "POST /api/v1/disciplina/expedientes/{faltaDisciplinariaId}/sancion-leve"],
+      "fsm_transitions": [],
+      "permissions": ["disciplina:sancionar_grave", "disciplina:sancionar_leve"],
+      "gap_summary": "Se modela la imposicion de la sancion (sancion_disciplinaria y acto_administrativo como resolucion motivada). Falta una columna o campo de circunstancias atenuantes o agravantes en sancion_disciplinaria o en el acto administrativo; el criterio no esta persistido como dato estructurado."
+    },
+    {
+      "rule_id": "REG-RPA-ART-196",
+      "status": "PARTIAL",
+      "tables": ["falta_disciplinaria", "sancion_disciplinaria"],
+      "stories": ["HU-OPO-20D"],
+      "endpoints": ["POST /api/v1/disciplina/expedientes/{faltaDisciplinariaId}/archivo-apelaciones", "POST /api/v1/disciplina/expedientes/{faltaDisciplinariaId}/archivo-rrhh"],
+      "fsm_transitions": [],
+      "permissions": ["disciplina:archivar_copia_sancion", "disciplina:custodiar_domicilio_sancion"],
+      "gap_summary": "Se modelan la copia de la sancion al Consejo de Apelaciones (disciplina:archivar_copia_sancion, ROLE_CONSEJO_APELACIONES, POST .../archivo-apelaciones), la custodia del domicilio/sancion por Direccion de Personal (disciplina:custodiar_domicilio_sancion, POST .../archivo-rrhh) y el estado PRESCRITA (RPA Art. 174, Parrafo Unico del Art. 196). Falta una tabla o campo que ubique el expediente disciplinario en la Coordinacion de Recursos Humanos (no existe instancia COORD_RRHH ni campo de archivo RRHH en falta_disciplinaria/sancion_disciplinaria)."
+    },
+    {
+      "rule_id": "REG-RPA-ART-197",
+      "status": "OUT_OF_SPRINT0_SCOPE",
+      "tables": [],
+      "stories": [],
+      "endpoints": [],
+      "fsm_transitions": [],
+      "permissions": [],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-198",
+      "status": "OUT_OF_SPRINT0_SCOPE",
+      "tables": [],
+      "stories": [],
+      "endpoints": [],
+      "fsm_transitions": [],
+      "permissions": [],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-199",
+      "status": "OUT_OF_SPRINT0_SCOPE",
+      "tables": [],
+      "stories": [],
+      "endpoints": [],
+      "fsm_transitions": [],
+      "permissions": [],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-200",
+      "status": "OUT_OF_SPRINT0_SCOPE",
+      "tables": [],
+      "stories": [],
+      "endpoints": [],
+      "fsm_transitions": [],
+      "permissions": [],
+      "gap_summary": null
+    },
+    {
+      "rule_id": "REG-RPA-ART-201",
+      "status": "COVERED",
+      "tables": ["decision_instancia", "acto_administrativo"],
+      "stories": ["HU-OPO-17"],
+      "endpoints": ["GET /api/v1/reglamento/casos-no-previstos", "POST /api/v1/reglamento/casos-no-previstos"],
+      "fsm_transitions": [],
+      "permissions": ["reglamento:resolver_no_previsto"],
+      "gap_summary": null
+    }
+  ]
+}
